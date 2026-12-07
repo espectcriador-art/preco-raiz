@@ -165,6 +165,16 @@ input.plain{padding:0 14px}
 .ai-box strong{display:block;margin-bottom:4px}
 .quota-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--sand);padding:4px 10px;border-radius:999px;border:1px solid var(--edge)}
 .comp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ptt-box{background:var(--surface);border:1.5px solid var(--edge);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ptt-status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--sand);color:var(--ink)}
+.ptt-status.recording{background:var(--high-bg);color:var(--high);border:1px solid var(--high)}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.ptt-status.recording .rec-dot{animation:pulseRec 1s infinite}
+@keyframes pulseRec{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.45}}
+.ptt-btn{width:100%;min-height:68px;border-radius:999px;border:2px solid var(--primary);background:var(--primary);color:var(--on-primary);font:600 17px Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 4px 14px rgba(30,107,56,.28);transition:transform .1s ease,background .15s ease}
+.ptt-btn.holding{background:var(--high);border-color:var(--high);transform:scale(.98)}
+.ptt-transcript{min-height:22px;font-size:14px;color:var(--ink);font-weight:500}
+
 .modal-summary{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat-box{background:var(--sand);border-radius:12px;padding:10px 12px}
@@ -987,10 +997,26 @@ input.plain{padding:0 14px}
 
   function campo(p,ph,al,v){var i=el('input','plain');i.type='text';i.placeholder=ph;i.setAttribute('aria-label',al);i.value=v||'';p.appendChild(i);return i}
 
-  // Fluxo guiado por etapas de voz: 1º Nome do produto -> 2º Preço -> 3º Tamanho
+  // Fluxo guiado por etapas com "Segurar para falar" (Push-to-Talk) e indicador visual claro
+  var gravacaoAtiva=null;
+  var bufferParcial="";
+
+  function pararGravacaoAtiva(){
+    if(gravacaoAtiva){
+      try{gravacaoAtiva.stop()}catch(e){}
+      gravacaoAtiva=null;
+    }
+  }
+
+  var oldFecharSheet2="  function fecharSheet2(){pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}";
+  var newFecharSheet2="  function fecharSheet2(){pararGravacaoAtiva();pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}";
+  assert oldFecharSheet2 in code;
+  code = code.replace(oldFecharSheet2, newFecharSheet2, 1);
+
   function iniciarFluxoVoz(destino){
     op2=destino==='comparacao'?$('voz-comp-btn'):$('compra-direta-btn');
     modo='reg';pend=null;selR=[];
+    pararGravacaoAtiva();
     abrirSheet(destino==='comparacao'?'Nova opção por voz':'Item por voz');
     var panel=document.querySelector('#sheet2 .panel');
     if(panel)panel.scrollTop=0;
@@ -1002,44 +1028,6 @@ input.plain{padding:0 14px}
     }
 
     passoVozNome(destino,{});
-  }
-
-  function ouvirEtapaVoz(instrucao, exemplo, aoReceber, aoFalhar){
-    var b=limpar2();
-    var panel=document.querySelector('#sheet2 .panel');
-    if(panel)panel.scrollTop=0;
-
-    b.appendChild(el('p','conf-q','🎙️ '+instrucao));
-    if(exemplo)b.appendChild(el('p','hint',exemplo));
-    b.appendChild(nota('ok','Ouvindo agora','Fale pausadamente. Quando terminar, eu sigo para a próxima etapa.'));
-
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    var r=new SR(),done=false;
-    r.lang='pt-BR';r.interimResults=false;r.continuous=false;r.maxAlternatives=2;
-
-    r.onresult=function(e){
-      done=true;
-      var txt=(e.results[0][0].transcript||'').trim();
-      if(!txt){
-        aoFalhar('Não ouvi nada. Tente falar mais perto do microfone.');
-        return;
-      }
-      aoReceber(txt);
-    };
-
-    r.onerror=function(e){
-      done=true;
-      var msg=e.error==='not-allowed'||e.error==='service-not-allowed'
-        ?'Microfone bloqueado nas permissões. Você pode tentar de novo ou digitar.'
-        :'Não entendi bem o áudio. Tente falar novamente ou digite.';
-      aoFalhar(msg);
-    };
-
-    r.onend=function(){
-      if(!done)aoFalhar('Nenhum som captado. Tente falar novamente.');
-    };
-
-    try{r.start()}catch(e){aoFalhar('Não foi possível abrir o microfone agora. Tente de novo ou digite.')}
   }
 
   function limparNomeFalado(txt){
@@ -1066,52 +1054,198 @@ input.plain{padding:0 14px}
     return txt.trim();
   }
 
+  function renderEtapaSegurarFalar(opcoes){
+    // opcoes: { etapaLabel, titulo, exemplo, botaoTexto, aoProcessarTexto, aoFalhar, permitirPular }
+    pararGravacaoAtiva();
+    var b=limpar2();
+    var panel=document.querySelector('#sheet2 .panel');
+    if(panel)panel.scrollTop=0;
+
+    var box=el('div','ptt-box');
+    var statusPill=el('div','ptt-status');
+    var dot=el('span','rec-dot');
+    var statusTxt=el('span',null,'Pronto — segure o botão para falar');
+    statusPill.appendChild(dot);
+    statusPill.appendChild(statusTxt);
+    box.appendChild(statusPill);
+
+    box.appendChild(el('p','conf-q',opcoes.etapaLabel+' — '+opcoes.titulo));
+    if(opcoes.exemplo)box.appendChild(el('p','hint',opcoes.exemplo));
+
+    var previa=el('div','ptt-transcript','');
+    box.appendChild(previa);
+
+    var pttBtn=el('button','ptt-btn','🎙️ Segure para falar');
+    pttBtn.type='button';
+    box.appendChild(pttBtn);
+
+    box.appendChild(el('p','hint','Solte quando terminar de falar. Nada entra antes de você falar e soltar.'));
+    b.appendChild(box);
+
+    if(opcoes.permitirPular){
+      b.appendChild(bt('','Pular tamanho e continuar',function(){
+        pararGravacaoAtiva();
+        opcoes.aoPular();
+      }));
+    }
+
+    b.appendChild(bt('','Digitar esta etapa',function(){
+      pararGravacaoAtiva();
+      opcoes.aoDigitar();
+    }));
+
+    var segurando=false;
+    var textoFinal="";
+    var finalizado=false;
+
+    function iniciarEscuta(){
+      if(segurando||finalizado)return;
+      segurando=true;
+      textoFinal="";
+      previa.textContent="Escutando…";
+      statusPill.classList.add('recording');
+      statusTxt.textContent="GRAVANDO AGORA (solte para enviar)";
+      pttBtn.classList.add('holding');
+      pttBtn.textContent="🔴 Gravando… Solte para parar";
+
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      var rec=new SR();
+      rec.lang='pt-BR';
+      rec.interimResults=true;
+      rec.continuous=true;
+      rec.maxAlternatives=2;
+
+      rec.onresult=function(e){
+        var parcial="";
+        var consolidado="";
+        for(var i=0;i<e.results.length;i++){
+          var res=e.results[i];
+          var alt=res[0].transcript||'';
+          if(res.isFinal)consolidado+=alt+" ";
+          else parcial+=alt+" ";
+        }
+        textoFinal=(consolidado+parcial).trim();
+        previa.textContent=textoFinal?('Ouvi: "'+textoFinal+'"'):'Escutando…';
+      };
+
+      rec.onerror=function(e){
+        var msg=e.error==='not-allowed'||e.error==='service-not-allowed'
+          ?'Microfone bloqueado nas permissões do navegador. Libere o microfone ou digite.'
+          :'Não deu para entender o áudio. Segure o botão de novo para tentar.';
+        previa.textContent=msg;
+      };
+
+      rec.onend=function(){
+        gravacaoAtiva=null;
+        statusPill.classList.remove('recording');
+        pttBtn.classList.remove('holding');
+        pttBtn.textContent="🎙️ Segure para falar";
+        if(finalizado)return;
+        if(textoFinal.trim()){
+          finalizado=true;
+          statusTxt.textContent="Áudio captado";
+          opcoes.aoProcessarTexto(textoFinal.trim());
+        }else if(!segurando){
+          statusTxt.textContent="Nada captado — segure de novo para falar";
+        }
+      };
+
+      gravacaoAtiva=rec;
+      try{rec.start()}catch(err){
+        segurando=false;
+        statusPill.classList.remove('recording');
+        pttBtn.classList.remove('holding');
+        pttBtn.textContent="🎙️ Segure para falar";
+        statusTxt.textContent="Erro ao abrir microfone";
+        previa.textContent="Não foi possível iniciar o microfone agora. Tente segurar novamente ou digitar.";
+      }
+    }
+
+    function soltarEscuta(){
+      if(!segurando)return;
+      segurando=false;
+      statusPill.classList.remove('recording');
+      pttBtn.classList.remove('holding');
+      pttBtn.textContent="🎙️ Segure para falar";
+      statusTxt.textContent="Finalizando gravação…";
+      if(gravacaoAtiva){
+        try{gravacaoAtiva.stop()}catch(err){}
+      }
+      setTimeout(function(){
+        if(finalizado)return;
+        if(textoFinal.trim()){
+          finalizado=true;
+          opcoes.aoProcessarTexto(textoFinal.trim());
+        }else{
+          statusTxt.textContent="Não ouvi nada — segure para tentar de novo";
+          previa.textContent="Dica: mantenha o dedo pressionado enquanto fala e solte ao terminar.";
+        }
+      },220);
+    }
+
+    pttBtn.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      iniciarEscuta();
+    });
+    window.addEventListener('pointerup',soltarEscuta);
+    window.addEventListener('pointercancel',soltarEscuta);
+  }
+
   function passoVozNome(destino, dados){
-    ouvirEtapaVoz(
-      '1/3 — Fale o nome do produto',
-      'Ex.: "Papel Neve folha dupla" ou "Arroz Camil"',
-      function(txt){
+    renderEtapaSegurarFalar({
+      etapaLabel:'1/3',
+      titulo:'Fale o nome do produto',
+      exemplo:'Ex.: "Papel Neve folha dupla" ou "Arroz Camil"',
+      aoProcessarTexto:function(txt){
         var nome=limparNomeFalado(txt);
         if(!nome||nome.length<2){
-          repetirEtapa('Não peguei o nome do produto', 'Ouvi "'+txt+'". Repita o nome e a marca do produto.', function(){passoVozNome(destino,dados)}, destino, dados);
+          repetirEtapa('Não peguei o nome do produto','Ouvi "'+txt+'". Clique no botão abaixo, segure para falar e diga só o nome e a marca.',function(){passoVozNome(destino,dados)},destino,dados);
           return;
         }
         dados.n=nome;
         dados.brutoNome=txt;
-        passoVozPreco(destino, dados);
+        passoVozPreco(destino,dados);
       },
-      function(err){
-        repetirEtapa('Não consegui ouvir o nome', err, function(){passoVozNome(destino,dados)}, destino, dados);
+      aoDigitar:function(){
+        regDados(null,'Digite o nome do produto e os demais campos.',dados,false,destino);
       }
-    );
+    });
   }
 
   function passoVozPreco(destino, dados){
-    ouvirEtapaVoz(
-      '2/3 — Fale o preço de "'+dados.n+'"',
-      'Ex.: "24 e 90", "27,90" ou "15 reais"',
-      function(txt){
+    renderEtapaSegurarFalar({
+      etapaLabel:'2/3',
+      titulo:'Fale o preço de "'+dados.n+'"',
+      exemplo:'Ex.: "24 e 90", "27,90" ou "15 reais"',
+      aoProcessarTexto:function(txt){
         var vals=ler(txt);
         var pNum=vals.length?vals[0]:falaPreco(txt);
         if(!pNum||pNum<=0){
-          repetirEtapa('Não identifiquei o preço', 'Ouvi "'+txt+'". Repita apenas o valor, como "24 e 90".', function(){passoVozPreco(destino,dados)}, destino, dados);
+          repetirEtapa('Não entendi o preço','Ouvi "'+txt+'". Segure o botão para falar o preço de novo (ex.: "24 e 90").',function(){passoVozPreco(destino,dados)},destino,dados);
           return;
         }
         dados.p=String(pNum).replace('.',',');
         dados.brutoPreco=txt;
-        passoVozTamanho(destino, dados);
+        passoVozTamanho(destino,dados);
       },
-      function(err){
-        repetirEtapa('Não consegui ouvir o preço', err, function(){passoVozPreco(destino,dados)}, destino, dados);
+      aoDigitar:function(){
+        regDados(null,'Digite o preço e confira os dados.',dados,false,destino);
       }
-    );
+    });
   }
 
   function passoVozTamanho(destino, dados){
-    ouvirEtapaVoz(
-      '3/3 — Fale o tamanho de "'+dados.n+'"',
-      'Ex.: "12 rolos de 60 metros", "5 kg", "1 litro" (ou diga "pular")',
-      function(txt){
+    renderEtapaSegurarFalar({
+      etapaLabel:'3/3',
+      titulo:'Fale o tamanho de "'+dados.n+'"',
+      exemplo:'Ex.: "12 rolos de 60 metros", "5 kg", "1 litro" (ou toque em Pular tamanho)',
+      permitirPular:true,
+      aoPular:function(){
+        dados.t='';
+        dados.bruto=[dados.brutoNome,dados.brutoPreco].filter(Boolean).join(' · ');
+        regDados(null,null,dados,false,destino);
+      },
+      aoProcessarTexto:function(txt){
         var s=norm(txt);
         if(/pular|sem tamanho|nenhum|nao tem|não tem/.test(s)){
           dados.t='';
@@ -1122,16 +1256,17 @@ input.plain{padding:0 14px}
         dados.bruto=[dados.brutoNome,dados.brutoPreco,dados.brutoTam].filter(Boolean).join(' · ');
         regDados(null,null,dados,false,destino);
       },
-      function(err){
-        repetirEtapa('Não consegui ouvir o tamanho', err+' Você pode repetir o tamanho ou pular esta etapa.', function(){passoVozTamanho(destino,dados)}, destino, dados, true);
+      aoDigitar:function(){
+        regDados(null,'Digite o tamanho (ex.: 12x60 m, 5 kg) e confira.',dados,false,destino);
       }
-    );
+    });
   }
 
   function repetirEtapa(titulo, msg, fnRepetir, destino, dados, permitirPularTamanho){
+    pararGravacaoAtiva();
     var b=limpar2();
     b.appendChild(nota('warn',titulo,msg));
-    b.appendChild(bt('primary','🎙️ Repetir esta etapa',fnRepetir));
+    b.appendChild(bt('primary','🎙️ Voltar e segurar para falar de novo',fnRepetir));
     if(permitirPularTamanho){
       b.appendChild(bt('','Pular tamanho e continuar',function(){
         dados.t='';

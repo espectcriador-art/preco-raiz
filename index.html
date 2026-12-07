@@ -703,7 +703,7 @@ input.plain{padding:0 14px}
     b.appendChild(btn);
   }
   function abrirSheet(t){$('sheet2-t').textContent=t;$('sheet2').hidden=false;$('sheet2-ok').focus()}
-  function fecharSheet2(){pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}
+  function fecharSheet2(){pararGravacaoAtiva();pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}
   $('sheet2-ok').onclick=$('sheet2-bg').onclick=fecharSheet2;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet2').hidden)fecharSheet2()});
   function alternar(it){it.cart=!it.cart;renderItens();if(modo==='cart')renderCartSheet()}
@@ -1008,10 +1008,6 @@ input.plain{padding:0 14px}
     }
   }
 
-  var oldFecharSheet2="  function fecharSheet2(){pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}";
-  var newFecharSheet2="  function fecharSheet2(){pararGravacaoAtiva();pararCam();pend=null;$('sheet2').hidden=true;modo=null;if(op2&&document.body.contains(op2))op2.focus()}";
-  assert oldFecharSheet2 in code;
-  code = code.replace(oldFecharSheet2, newFecharSheet2, 1);
 
   function iniciarFluxoVoz(destino){
     op2=destino==='comparacao'?$('voz-comp-btn'):$('compra-direta-btn');

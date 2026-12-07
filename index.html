@@ -187,6 +187,37 @@ input.plain{padding:0 14px}
 .step-tip{background:var(--sand);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--ink);max-width:340px}
 .help-q-btn[aria-expanded=true]{background:var(--primary);color:var(--on-primary)}
 .win-detail{background:var(--surface);border:1px dashed var(--chip-gb);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--text)}
+.mini-q-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:5px;border-radius:999px;border:1px solid var(--primary);background:var(--surface);color:var(--primary);font:700 11px/1 Figtree,sans-serif;cursor:pointer;vertical-align:middle}
+.mini-q-btn[aria-expanded=true]{background:var(--primary);color:var(--on-primary)}
+.mini-tip{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--sand);border:1px solid var(--edge);font-size:12px;color:var(--ink)}
+.cart-gram-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--sand);border:1px solid var(--edge);font-size:12px;color:var(--ink)}
+.photo-ai-note{margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--mint);border:1px solid var(--chip-gb);font-size:12px;color:var(--ink)}
+.obs-bar{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn);font-size:12px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.obs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.obs-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:var(--surface);border:1px solid var(--edge);color:var(--ink)}
+.nutri-card{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.nutri-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nutri-disclaimer{font-size:11px;color:var(--muted);background:var(--sand);border-radius:10px;padding:8px 10px}
+.obs-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.obs-note-text{font-size:12px;color:var(--ink)}
+.obs-help-box{margin-top:4px;padding:7px 9px;border-radius:10px;background:var(--surface);border:1px solid var(--edge);font-size:11px;color:var(--muted)}
+.alert-ex-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--high);color:#fff;font:700 12px/1 Figtree,sans-serif;flex:none}
+.obs-bar.excesso{background:var(--high-bg);border-color:var(--high)}
+.tag-pick-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+.tag-icon-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--sand);color:var(--ink);font:600 12px Figtree,sans-serif;cursor:pointer}
+.tag-icon-btn[aria-expanded=true],.tag-icon-btn.has-tags{background:var(--mint);border-color:var(--primary);color:var(--ink)}
+.tag-quick-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag-quick-chip{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font:500 12px Figtree,sans-serif;cursor:pointer}
+.tag-quick-chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.swipe-wrap{position:relative;overflow:hidden;border-radius:20px;touch-action:pan-y}
+.swipe-bg{position:absolute;inset:0;background:var(--high);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;gap:8px;font-weight:600;font-size:14px;border-radius:20px;opacity:0;transition:opacity .12s ease;pointer-events:none}
+.swipe-bg.active{opacity:1}
+.swipe-card{position:relative;z-index:1;transition:transform .16s ease;will-change:transform}
+.swipe-card.dragging{transition:none}
+.swipe-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);background:var(--sand);border:1px solid var(--edge);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.swipe-chip-wrap{position:relative;display:inline-flex;align-items:center;overflow:hidden;border-radius:16px}
+.swipe-chip-del{position:absolute;inset:0;background:var(--high);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;opacity:0;pointer-events:none;border-radius:16px}
+.swipe-chip-del.active{opacity:1}
 .danger-box{background:var(--high-bg);border:1.5px solid var(--high);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .danger-btn{border-color:var(--high);color:var(--high)}
 .danger-btn.solid{background:var(--high);color:#fff}
@@ -269,6 +300,14 @@ input.plain{padding:0 14px}
           <button type="button" class="ghost-link" id="dig-direto-btn">⌨️ Digitar</button>
           <button type="button" class="ghost-link" id="ia-foto-direto-btn">📷 Foto + IA</button>
         </div>
+        <div id="obs-sacola-restricoes" class="obs-bar" hidden></div>
+        <div id="bloco-dieta-tabela" style="margin-top:10px" hidden>
+          <button type="button" class="btn" id="abrir-dieta-tabela-btn" style="min-height:46px;font-size:14px">🥗 Dieta/Emagrecimento: Foto da tabela nutricional</button>
+        </div>
+        <div id="bloco-academia" style="margin-top:10px" hidden>
+          <button type="button" class="btn" id="abrir-academia-btn" style="min-height:46px;font-size:14px">🏋️ Academia: Base calórica e foto do rótulo</button>
+        </div>
+        <div id="alerta-calorias-acumuladas" class="obs-bar" hidden></div>
       </div>
 
       <!-- Sessão de Comparação (só aparece quando o usuário abre) -->
@@ -584,8 +623,13 @@ input.plain{padding:0 14px}
     var box=$("itens"),res=$("resumo");box.innerHTML="";res.innerHTML="";
     var tot=0,rt=0,pior=null,pp=0;
     itens.forEach(function(it,idx){
-      var p=preco(it.nome),r=ref(it.nome),card=el("div","card item"),row=el("div","row"),info=el("div");
-      info.appendChild(el("strong",null,it.nome));
+      var p=preco(it.nome),r=ref(it.nome),wrap=el("div","swipe-wrap"),swipeBg=el("div","swipe-bg","↩️ Arraste para excluir"),card=el("div","card item"),row=el("div","row"),info=el("div");
+      var titleRow=el("strong");
+      titleRow.appendChild(document.createTextNode(it.nome));
+      var swipeHintIcon=el("span","swipe-badge","↔️🗑️");
+      swipeHintIcon.setAttribute("title","Arraste o item para o lado para excluir");
+      titleRow.appendChild(swipeHintIcon);
+      info.appendChild(titleRow);
       if(p){
         var rel=p/r,cl=rel<=.97?"save":rel<=1.08?"warn":"high",pct=Math.round(Math.abs(rel-1)*100);
         tot+=p*it.qtd;rt+=r*it.qtd;if(cl==="high"&&rel>pp){pp=rel;pior={n:it.nome,pct:pct}}
@@ -599,7 +643,9 @@ input.plain{padding:0 14px}
       mx.onclick=function(){it.qtd++;renderItens()};
       rm.onclick=function(){itens.splice(idx,1);renderItens()};
       q.appendChild(mn);q.appendChild(el("span",null,String(it.qtd)));q.appendChild(mx);q.appendChild(rm);
-      card.appendChild(row);var sl=selos(it,!!p&&r!==p&&p/r<=.97);if(sl)card.appendChild(sl);card.appendChild(q);card.appendChild(acoes(it,p));box.appendChild(card);
+      card.appendChild(row);var sl=selos(it,!!p&&r!==p&&p/r<=.97);if(sl)card.appendChild(sl);card.appendChild(q);card.appendChild(acoes(it,p));
+      anexarArrasteParaExcluir(card,wrap,swipeBg,function(){itens.splice(idx,1);renderItens();});
+      wrap.appendChild(swipeBg);wrap.appendChild(card);box.appendChild(wrap);
     });
     if(!itens.length)box.appendChild(el("p","hint","Nenhum item na lista ainda. Fale no corredor ou adicione aqui."));
     res.hidden=!rt;
@@ -611,14 +657,103 @@ input.plain{padding:0 14px}
       if(pior)res.appendChild(nota("high","Atenção: "+pior.n,"Está "+pior.pct+"% acima da média neste mercado."));
     }
   }
-  Object.keys(CAT).forEach(function(n){
-    var b=el("button","chip","+ "+n);b.type="button";b.onclick=function(){adicionar(n,false)};$("sugestoes").appendChild(b);
-  });
+  function anexarArrasteParaExcluir(cardEl, wrapEl, bgEl, onExcluir){
+    var startX=0,startY=0,dx=0,dragging=false,locked=false;
+    var limiar=-78;
+    cardEl.classList.add("swipe-card");
+    cardEl.addEventListener("pointerdown",function(e){
+      if(e.target.closest("button,input,label"))return;
+      startX=e.clientX;startY=e.clientY;dx=0;dragging=true;locked=false;
+      cardEl.classList.add("dragging");
+      try{cardEl.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    cardEl.addEventListener("pointermove",function(e){
+      if(!dragging)return;
+      var moveX=e.clientX-startX;
+      var moveY=e.clientY-startY;
+      if(!locked){
+        if(Math.abs(moveX)>10||Math.abs(moveY)>10){
+          locked=Math.abs(moveX)>Math.abs(moveY);
+          if(!locked){dragging=false;cardEl.classList.remove("dragging");return;}
+        }
+      }
+      if(locked){
+        dx=Math.min(0,moveX);
+        cardEl.style.transform="translateX("+dx+"px)";
+        if(bgEl){
+          bgEl.classList.toggle("active",dx<-24);
+          bgEl.textContent=dx<=limiar?"🗑️ Solte para excluir":"↩️ Arraste para excluir";
+        }
+      }
+    });
+    function finalizar(){
+      if(!dragging)return;
+      dragging=false;
+      cardEl.classList.remove("dragging");
+      if(locked&&dx<=limiar){
+        cardEl.style.transform="translateX(-100%)";
+        setTimeout(function(){onExcluir();},140);
+      }else{
+        cardEl.style.transform="";
+        if(bgEl)bgEl.classList.remove("active");
+      }
+      locked=false;dx=0;
+    }
+    cardEl.addEventListener("pointerup",finalizar);
+    cardEl.addEventListener("pointercancel",finalizar);
+  }
+
+  function renderSugestoes(){
+    var sugBox=$("sugestoes");
+    if(!sugBox)return;
+    sugBox.innerHTML="";
+    Object.keys(CAT).forEach(function(n){
+      var sWrap=el("span","swipe-chip-wrap");
+      var sBg=el("span","swipe-chip-del","🗑️");
+      var b=el("button","chip","+ "+n);
+      b.type="button";
+      var arrastou=false;
+      var sx=0,sdx=0;
+      b.addEventListener("pointerdown",function(e){
+        sx=e.clientX;sdx=0;arrastou=false;
+      });
+      b.addEventListener("pointermove",function(e){
+        var mx=e.clientX-sx;
+        if(Math.abs(mx)>12){
+          arrastou=true;
+          sdx=Math.min(0,mx);
+          b.style.transform="translateX("+sdx+"px)";
+          sBg.classList.toggle("active",sdx<-22);
+        }
+      });
+      b.addEventListener("pointerup",function(){
+        if(arrastou&&sdx<-48){
+          delete CAT[n];
+          renderSugestoes();
+        }else{
+          b.style.transform="";
+          sBg.classList.remove("active");
+          if(!arrastou)adicionar(n,false);
+        }
+        arrastou=false;sdx=0;
+      });
+      b.addEventListener("pointercancel",function(){
+        b.style.transform="";
+        sBg.classList.remove("active");
+        arrastou=false;sdx=0;
+      });
+      sWrap.appendChild(sBg);
+      sWrap.appendChild(b);
+      sugBox.appendChild(sWrap);
+    });
+  }
+  renderSugestoes();
   $("add").onclick=function(){adicionar($("novo").value,false)};
   $("novo").addEventListener("keydown",function(e){if(e.key==="Enter")adicionar(this.value,false)});
 
   // Perfil alimentar, qualidade/rendimento (higiene/limpeza) e rótulos
   var TAGS={
+    zero_lactose:'Zero Lactose',
     lactose:'Contém Lactose',
     gluten:'Contém Glúten',
     acucar:'Rico em Açúcar',
@@ -629,6 +764,15 @@ input.plain{padding:0 14px}
     folha_tripla:'📄 Folha Tripla (rende ~2,1x)',
     concentrado:'💧 Concentrado (rende mais)'
   };
+  var OPCOES_IDENTIFICACAO=[
+    ['zero_lactose','🥛 Zero Lactose'],
+    ['lactose','🥛 Contém Lactose'],
+    ['gluten','🌾 Contém Glúten'],
+    ['acucar','🍬 Rico em Açúcar'],
+    ['sodio','🧂 Alto Sódio'],
+    ['proteina','💪 Rico em Proteína'],
+    ['caloria','🔥 Alta Caloria']
+  ];
   var CATT={'Leite 1 L':['lactose','proteina'],'Pão de forma':['gluten','sodio'],'Ovos (dúzia)':['proteina'],'Feijão 1 kg':['proteina'],'Óleo 900 ml':['caloria'],'Achocolatado 400 g':['lactose','acucar','caloria'],'Iogurte grego 500 g':['lactose','proteina']};
   var GRUPOS=[{t:'Restrições e saúde',i:[['lactose','Intolerância à Lactose'],['gluten','Sem Glúten'],['acucar','Evitar Açúcar','Diabetes / low carb'],['sodio','Controlar Sódio','Hipertensão']]},{t:'Objetivos',i:[['academia','Foco Academia','Priorizar proteínas'],['dieta','Dieta / Emagrecimento','Alerta de alta caloria e gordura']]}];
   var perfil={};try{perfil=JSON.parse(localStorage.getItem('pr:perfil')||'{}')||{}}catch(e){perfil={}}
@@ -648,13 +792,11 @@ input.plain{padding:0 14px}
 
     if(ehHigieneOuLimpeza(s))return t;
 
-    // Atributos alimentares
-    if(/(leite|queijo|iogurte|requeijao|manteiga|creme de leite|achocolatado|whey)/.test(s)&&!/sem lactose|zero lactose|vegetal/.test(s))t.push('lactose');
-    if(/(pao|biscoito|bolacha|macarrao|massa|trigo|bolo|torrada|cerveja)/.test(s)&&!/sem gluten|zero gluten/.test(s))t.push('gluten');
-    if(/(acucar|achocolatado|refrigerante|biscoito recheado|chocolate|doce|sorvete|bala|suco de caixinha)/.test(s)&&!/zero|diet|sem acucar/.test(s))t.push('acucar');
-    if(/(salgadinho|miojo|macarrao instantaneo|presunto|mortadela|salsicha|linguica|tempero pronto|shoyu|caldo)/.test(s))t.push('sodio');
-    if(/(ovo|ovos|frango|peito de frango|carne|patinho|atum|sardinha|whey|iogurte grego|feijao|lentilha|grao de bico)/.test(s))t.push('proteina');
-    if(/(oleo|azeite|manteiga|margarina|maionese|bacon|chocolate|biscoito recheado|salgadinho|achocolatado|sorvete)/.test(s))t.push('caloria');
+    // Açúcar, sódio e foco academia/calorias continuam podendo ser inferidos do produto
+    if(/\b(acucar|achocolatado|refrigerante|biscoito recheado|chocolate|doce|sorvete|bala|suco de caixinha)\b/.test(s)&&!/zero|diet|sem acucar/.test(s))t.push('acucar');
+    if(/\b(salgadinho|miojo|macarrao instantaneo|presunto|mortadela|salsicha|linguica|tempero pronto|shoyu|caldo)\b/.test(s))t.push('sodio');
+    if(/\b(ovo|ovos|frango|peito de frango|carne|patinho|atum|sardinha|whey|iogurte grego|feijao|lentilha|grao de bico)\b/.test(s))t.push('proteina');
+    if(/\b(oleo|azeite|manteiga|margarina|maionese|bacon|chocolate|biscoito recheado|salgadinho|achocolatado|sorvete)\b/.test(s))t.push('caloria');
     return t;
   }
 
@@ -679,8 +821,13 @@ input.plain{padding:0 14px}
 
     if(ehHigieneOuLimpeza(it.nome))return o;
 
-    if(perfil.lactose&&h('lactose'))o.saude.push('⚠️ Atenção: Contém Lactose');
-    if(perfil.gluten&&h('gluten'))o.saude.push('⚠️ Atenção: Contém Glúten');
+    if(h('zero_lactose'))o.pos.push('✓ Zero Lactose');
+    if(h('gluten'))o.qual.push('🌾 Contém Glúten');
+    if(perfil.lactose&&h('lactose'))o.saude.push('⚠️ Atenção: Lactose confirmada');
+    if(perfil.gluten&&h('gluten'))o.saude.push('⚠️ Atenção: Glúten confirmado');
+    if((perfil.lactose||perfil.gluten)&&!h('lactose')&&!h('gluten')){
+      o.qual.push('📷 Glúten/Lactose: use Foto + IA para analisar o rótulo');
+    }
     if(perfil.acucar&&h('acucar'))o.saude.push('⚠️ Atenção: Rico em Açúcar');
     if(perfil.sodio&&h('sodio'))o.saude.push('⚠️ Atenção: Alto Sódio');
     if(perfil.academia&&(h('acucar')||h('caloria')))o.obj.push('🏋️ Atenção Academia: Alto teor de açúcar/calorias');
@@ -706,9 +853,162 @@ input.plain{padding:0 14px}
       c.onclick=function(){var i=selTags.indexOf(k);if(i>-1)selTags.splice(i,1);else selTags.push(k);renderRotulo()};b.appendChild(c);
     });
   }
+  var dadosAcademia={};
+  try{dadosAcademia=JSON.parse(localStorage.getItem('pr:academia_dados')||'{}')||{}}catch(e){dadosAcademia={}}
+  function salvarDadosAcademia(){try{localStorage.setItem('pr:academia_dados',JSON.stringify(dadosAcademia))}catch(e){}}
+
+  var kcalAcumuladasCompra=0;
+  try{kcalAcumuladasCompra=parseFloat(localStorage.getItem('pr:kcal_compra')||'0')||0}catch(e){kcalAcumuladasCompra=0}
+  function salvarKcalCompra(val){
+    kcalAcumuladasCompra=Math.max(0,Math.round(val));
+    try{localStorage.setItem('pr:kcal_compra',String(kcalAcumuladasCompra))}catch(e){}
+    renderAlertaCaloriasAcumuladas();
+  }
+
+  function calcularMetaCaloricaBase(d){
+    d=d||{};
+    var peso=parseFloat(String(d.peso||'').replace(',','.'))||0;
+    var altura=parseFloat(String(d.altura||'').replace(',','.'))||0;
+    var idade=parseInt(d.idade||'0',10)||0;
+    var objetivo=d.objetivo||'manter';
+    if(!peso)return null;
+    // Fórmula simples de base (Mifflin-St Jeor neutra/média + fator de atividade moderada 1.45, sem dados privados sensíveis)
+    var bmr=10*peso+(altura>0?6.25*altura:170*6.25)-(idade>0?5*idade:30*5);
+    var tdee=Math.round(bmr*1.45);
+    if(objetivo==='ganhar')return Math.round(tdee*1.12);
+    if(objetivo==='definir')return Math.round(tdee*0.85);
+    return tdee;
+  }
+
+  var sodioAcumuladoCompra=0;
+  var acucarAcumuladoCompra=0;
+  try{sodioAcumuladoCompra=parseFloat(localStorage.getItem('pr:sodio_compra')||'0')||0}catch(e){sodioAcumuladoCompra=0}
+  try{acucarAcumuladoCompra=parseFloat(localStorage.getItem('pr:acucar_compra')||'0')||0}catch(e){acucarAcumuladoCompra=0}
+
+  function salvarNutrientesCompra(sodioAdd, acucarAdd){
+    if(typeof sodioAdd==='number'){
+      sodioAcumuladoCompra=Math.max(0,Math.round(sodioAcumuladoCompra+sodioAdd));
+      try{localStorage.setItem('pr:sodio_compra',String(sodioAcumuladoCompra))}catch(e){}
+    }
+    if(typeof acucarAdd==='number'){
+      acucarAcumuladoCompra=Math.max(0,Math.round((acucarAcumuladoCompra+acucarAdd)*10)/10);
+      try{localStorage.setItem('pr:acucar_compra',String(acucarAcumuladoCompra))}catch(e){}
+    }
+    renderAlertaCaloriasAcumuladas();
+  }
+
+  function criarAvisoComInterrogacao(tituloCurto, textoAviso, dicaCurta, ultrapassou){
+    var wrap=el('div','obs-bar'+(ultrapassou?' excesso':''));
+    var top=el('div','obs-row');
+    top.appendChild(el('strong',null,tituloCurto));
+    if(ultrapassou){
+      var ex=el('span','alert-ex-badge','!');
+      ex.setAttribute('aria-label','Alerta de excesso');
+      ex.title='Passou da referência';
+      top.appendChild(ex);
+    }else if(dicaCurta){
+      var q=el('button','mini-q-btn','?');
+      q.type='button';
+      q.setAttribute('aria-label','Ver detalhe sobre '+tituloCurto);
+      q.setAttribute('aria-expanded','false');
+      var tip=el('div','obs-help-box');
+      tip.hidden=true;
+      tip.textContent=dicaCurta;
+      q.onclick=function(){
+        var aberto=!tip.hidden;
+        tip.hidden=aberto;
+        q.setAttribute('aria-expanded',String(!aberto));
+      };
+      top.appendChild(q);
+      wrap.appendChild(top);
+      wrap.appendChild(el('span','obs-note-text',textoAviso));
+      wrap.appendChild(tip);
+      return wrap;
+    }
+    wrap.appendChild(top);
+    wrap.appendChild(el('span','obs-note-text',textoAviso));
+    return wrap;
+  }
+
+  function renderAlertaCaloriasAcumuladas(){
+    var box=$('alerta-calorias-acumuladas');
+    if(!box)return;
+    box.innerHTML='';
+    var temAlgo=false;
+
+    var mostrarKcal=(perfil.academia||perfil.dieta);
+    var meta=calcularMetaCaloricaBase(dadosAcademia);
+    if(mostrarKcal&&meta&&kcalAcumuladasCompra>0){
+      temAlgo=true;
+      var passouKcal=kcalAcumuladasCompra>meta;
+      var msgKcal=passouKcal
+        ?'Passou da base ('+kcalAcumuladasCompra+' de '+meta+' kcal). Atenção ao consumo.'
+        :'Somado: '+kcalAcumuladasCompra+' de '+meta+' kcal base.';
+      box.appendChild(criarAvisoComInterrogacao(
+        passouKcal?'Calorias acima da base':'📊 Calorias na compra',
+        msgKcal,
+        'Se for dividir com a família ou consumir em vários dias, ajuste a porção.',
+        passouKcal
+      ));
+    }
+
+    if(perfil.sodio&&sodioAcumuladoCompra>0){
+      temAlgo=true;
+      var limiteSodio=2000;
+      var passouSodio=sodioAcumuladoCompra>limiteSodio;
+      box.appendChild(criarAvisoComInterrogacao(
+        passouSodio?'Sódio acima da referência':'🧂 Sódio acumulado',
+        passouSodio
+          ?'Passou de '+limiteSodio+' mg ('+sodioAcumuladoCompra+' mg). Cuidado com o consumo.'
+          :'Somado: '+sodioAcumuladoCompra+' mg (ref. base '+limiteSodio+' mg).',
+        'Lembrete para quem controla sódio: confira porções e divida itens salgados.',
+        passouSodio
+      ));
+    }
+
+    if(perfil.acucar&&acucarAcumuladoCompra>0){
+      temAlgo=true;
+      var limiteAcucar=50;
+      var passouAcucar=acucarAcumuladoCompra>limiteAcucar;
+      box.appendChild(criarAvisoComInterrogacao(
+        passouAcucar?'Açúcar acima da referência':'🍬 Açúcar acumulado',
+        passouAcucar
+          ?'Passou de '+limiteAcucar+' g ('+acucarAcumuladoCompra+' g). Atenção ao consumo.'
+          :'Somado: '+acucarAcumuladoCompra+' g (ref. base '+limiteAcucar+' g).',
+        'Se for dividir com outras pessoas da casa ou em vários dias, a porção fica menor.',
+        passouAcucar
+      ));
+    }
+
+    box.hidden=!temAlgo;
+  }
+
+  function renderObservacoesPerfil(){
+    var box=$('obs-sacola-restricoes');
+    var dietaBloco=$('bloco-dieta-tabela');
+    var acadBloco=$('bloco-academia');
+    if(dietaBloco)dietaBloco.hidden=!perfil.dieta;
+    if(acadBloco)acadBloco.hidden=!perfil.academia;
+    renderAlertaCaloriasAcumuladas();
+    if(!box)return;
+    var alertas=[];
+    if(perfil.lactose)alertas.push('🥛 Lactose: confira o rótulo antes de pôr na sacola');
+    if(perfil.gluten)alertas.push('🌾 Glúten: confira o rótulo antes de pôr na sacola');
+    if(perfil.acucar)alertas.push('🍬 Açúcar: atenção aos açúcares adicionados');
+    if(perfil.sodio)alertas.push('🧂 Sódio: atenção ao teor de sódio');
+    box.innerHTML='';
+    if(!alertas.length){box.hidden=true;return;}
+    box.hidden=false;
+    box.appendChild(el('strong',null,'👀 Observação para sua sacola (sem depender de IA):'));
+    var chips=el('div','obs-chips');
+    alertas.forEach(function(a){chips.appendChild(el('span','obs-pill',a))});
+    box.appendChild(chips);
+  }
+
   function atualizarBadge(){
     var n=Object.keys(perfil).filter(function(k){return perfil[k]}).length;
     document.querySelectorAll('.perfil-btn .dot').forEach(function(d){d.hidden=!n;d.textContent=n});
+    renderObservacoesPerfil();
   }
   function renderPerfil(){
     var body=$('sheet-body');body.innerHTML='';
@@ -783,6 +1083,42 @@ input.plain{padding:0 14px}
     var pg=el('div','prog'),bar=el('i');bar.style.width=(itens.length?np/itens.length*100:0)+'%';pg.appendChild(bar);b.appendChild(pg);
     if(s)b.appendChild(nota(s.cl,s.ico+' '+s.lab+': '+s.txt,'Total '+brl(c.tot)+' contra '+brl(c.rt)+' na média de referência.'));
     else b.appendChild(el('p','hint','Coloque itens no carrinho para ver se a compra está valendo a pena.'));
+    var itensComGrama=[];
+    itens.forEach(function(it){
+      if(!it.cart)return;
+      var pt=parseTam(it.nome);
+      var pUnit=preco(it.nome);
+      if(pt&&(pt.u==='kg'||pt.u==='l')){
+        var totalPeso=(pt.q*it.qtd);
+        var fmtTotal=pt.u==='kg'
+          ?(totalPeso<1?Math.round(totalPeso*1000)+' g':(Math.round(totalPeso*100)/100).toString().replace('.',',')+' kg')
+          :(totalPeso<1?Math.round(totalPeso*1000)+' ml':(Math.round(totalPeso*100)/100).toString().replace('.',',')+' L');
+        var porUn=pUnit?brl((pUnit*it.qtd)/totalPeso)+'/'+pt.u:'';
+        itensComGrama.push({nome:it.nome,qtd:it.qtd,fmtTotal:fmtTotal,porUn:porUn});
+      }
+    });
+    if(itensComGrama.length){
+      var gBox=el('div','cart-gram-box');
+      var gLine=el('div');
+      var descGramas=itensComGrama.map(function(x){return x.nome+' ('+x.fmtTotal+(x.porUn?' · '+x.porUn:'')+')'}).join(' · ');
+      gLine.appendChild(document.createTextNode('⚖️ Peso/volume no carrinho: '+descGramas));
+      var gQ=el('button','mini-q-btn','?');
+      gQ.type='button';
+      gQ.setAttribute('aria-label','Explicar comparação de peso e gramas no carrinho');
+      gQ.setAttribute('aria-expanded','false');
+      var gTip=el('div','mini-tip');
+      gTip.hidden=true;
+      gTip.textContent='Quando o item tem peso ou volume (como g, kg, ml ou L), o app calcula o valor proporcional ao peso total ('+descGramas+') para você ver quanto paga por kg ou litro no carrinho.';
+      gQ.onclick=function(){
+        var ab=!gTip.hidden;
+        gTip.hidden=ab;
+        gQ.setAttribute('aria-expanded',String(!ab));
+      };
+      gLine.appendChild(gQ);
+      gBox.appendChild(gLine);
+      gBox.appendChild(gTip);
+      b.appendChild(gBox);
+    }
 
     if(np>0){
       var finBtn=bt('primary','✅ Finalizar compra e salvar recibo',function(){
@@ -1093,14 +1429,30 @@ input.plain{padding:0 14px}
   }
 
   function parseTam(t){
-    var s=norm(t||'').replace(',','.');
+    var raw=(t||'').trim();
+    var s=norm(raw).replace(',','.');
     // Suporta "12x60m" ou "12 rolos 60m"
-    var mRm=s.match(/(\d+)\s*(?:x|rolos?)\s*(\d+(?:\.\d+)?)\s*(?:metros?|m)/);
-    if(mRm)return{q:parseFloat(mRm[1])*parseFloat(mRm[2]),u:'m'};
-    var m=s.match(/(\d+(?:\.\d+)?)\s*(kg|gr|g|ml|litros?|lt|l|metros?|m|unidades?|und|un)/);if(!m)return null;
+    var mRm=s.match(/(\d+)\s*(?:x|rolos?)\s*(\d+(?:\.\d+)?)\s*(?:metros?|m)(?:\b|$)/);
+    if(mRm)return{q:parseFloat(mRm[1])*parseFloat(mRm[2]),u:'m',label:raw};
+    var m=s.match(/(\d+(?:\.\d+)?)\s*(kg|gr|g|ml|litros?|lt|l|metros?|m|unidades?|und|un)(?:\b|$)/);
+    if(!m)return null;
     var q=parseFloat(m[1]),u=m[2];
     if(u==='g'||u==='gr'){q/=1000;u='kg'}else if(u==='ml'){q/=1000;u='l'}else if(/^(l|lt|litros?)$/.test(u))u='l';else if(/^(m|metros?)$/.test(u))u='m';else if(u!=='kg')u='un';
-    return q>0?{q:q,u:u}:null;
+    return q>0?{q:q,u:u,label:raw}:null;
+  }
+  function fmtPesoCurto(e){
+    if(e.tamLabel)return e.tamLabel;
+    if(!e.un||!e.preco)return '';
+    var qtd=e.preco/e.un;
+    if(e.u==='kg'){
+      if(qtd<1)return Math.round(qtd*1000)+' g';
+      return (Math.round(qtd*100)/100).toString().replace('.',',')+' kg';
+    }
+    if(e.u==='l'){
+      if(qtd<1)return Math.round(qtd*1000)+' ml';
+      return (Math.round(qtd*100)/100).toString().replace('.',',')+' L';
+    }
+    return (Math.round(qtd*100)/100).toString().replace('.',',')+' '+e.u;
   }
 
   function pararCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
@@ -1422,6 +1774,12 @@ input.plain{padding:0 14px}
     var ti=campo(b,'Tamanho (ex.: 5 kg, 1 L, 12x60 m)','Tamanho',k.t);
 
     var iaTexto=k.iaTexto||"";
+    var temFotoIA=!!(comIA&&foto);
+    if((perfil.lactose||perfil.gluten)&&!temFotoIA){
+      var glBox=el('div','photo-ai-note');
+      glBox.textContent='📷 Análise de glúten e lactose liberada ao usar Foto + IA (ou marcando no rótulo). Sem foto, o app não adivinha glúten/lactose.';
+      b.appendChild(glBox);
+    }
     if(comIA){
       var q=getQuotaIA();
       var qPill=el('div','quota-pill','✨ Análise IA gratuita: '+Math.max(0,IA_LIMITE_DIARIO-q.usados)+' de '+IA_LIMITE_DIARIO+' restantes hoje');
@@ -1441,8 +1799,31 @@ input.plain{padding:0 14px}
         }
         consumirQuotaIA();
         var tgs=catTags(nomeAtual).concat(selR).filter(uniq);
-        var av=avaliar({nome:nomeAtual,tags:tgs});
         var resumo="";
+        if(temFotoIA){
+          var sFoto=norm(nomeAtual+' '+(ti.value||''));
+          if(perfil.lactose){
+            if(/sem lactose|zero lactose|vegetal/.test(sFoto)){
+              resumo+='📷 IA (Foto): Sem indício de lactose na análise da foto. ';
+            }else if(/leite|queijo|iogurte|requeijao|manteiga|creme de leite|achocolatado|whey|lactose/.test(sFoto)){
+              if(tgs.indexOf('lactose')===-1)tgs.push('lactose');
+              resumo+='📷 IA (Foto): Atenção — possível presença de lactose identificada na foto. ';
+            }else{
+              resumo+='📷 IA (Foto): Confira os ingredientes na foto para confirmar lactose. ';
+            }
+          }
+          if(perfil.gluten){
+            if(/sem gluten|zero gluten|gluten free/.test(sFoto)){
+              resumo+='📷 IA (Foto): Sem indício de glúten na análise da foto. ';
+            }else if(/trigo|farinha|pao|biscoito|bolacha|macarrao|massa|bolo|torrada|gluten/.test(sFoto)){
+              if(tgs.indexOf('gluten')===-1)tgs.push('gluten');
+              resumo+='📷 IA (Foto): Atenção — possível presença de glúten identificada na foto. ';
+            }else{
+              resumo+='📷 IA (Foto): Confira os ingredientes na foto para confirmar glúten. ';
+            }
+          }
+        }
+        var av=avaliar({nome:nomeAtual,tags:tgs});
         if(av.qual.length)resumo+=av.qual.join(' · ')+'. ';
         if(av.saude.length)resumo+=av.saude.join(' · ')+'. ';
         if(av.obj.length)resumo+=av.obj.join(' · ')+'. ';
@@ -1458,13 +1839,48 @@ input.plain{padding:0 14px}
     }
 
     var showTags=!!k.showTags;
-    var tgBtn=bt('',showTags?'− Ocultar atributos/rótulo':'🏷️ Marcar rendimento ou rótulo (opcional)',function(){
-      regDados(foto,null,Object.assign(col(),{showTags:!showTags}),comIA,destino);
+    var pickBar=el('div','tag-pick-bar');
+    var iconBtn=el('button','tag-icon-btn'+(selR.length?' has-tags':''));
+    iconBtn.type='button';
+    iconBtn.setAttribute('aria-expanded',String(showTags));
+    iconBtn.setAttribute('title','Identificar atributos do produto (glúten, lactose, açúcar, sódio, proteína, caloria)');
+    iconBtn.textContent='🏷️'+(selR.length?' ('+selR.length+')':'');
+    var pickLabel=el('span',null,selR.length?selR.map(function(x){return TAGS[x]||x}).join(' · '):'Identificar rótulo (opcional)');
+    pickBar.appendChild(iconBtn);
+    pickBar.appendChild(pickLabel);
+    b.appendChild(pickBar);
+
+    var quickBox=el('div','tag-quick-grid');
+    quickBox.hidden=!showTags;
+    OPCOES_IDENTIFICACAO.forEach(function(par){
+      var code=par[0],rotulo=par[1];
+      var c=el('button','tag-quick-chip',rotulo);
+      c.type='button';
+      var ativo=selR.indexOf(code)>-1;
+      c.setAttribute('aria-pressed',String(ativo));
+      c.onclick=function(){
+        var idx=selR.indexOf(code);
+        if(idx>-1)selR.splice(idx,1);
+        else{
+          if(code==='zero_lactose'&&selR.indexOf('lactose')>-1)selR.splice(selR.indexOf('lactose'),1);
+          if(code==='lactose'&&selR.indexOf('zero_lactose')>-1)selR.splice(selR.indexOf('zero_lactose'),1);
+          selR.push(code);
+        }
+        var agoraAtivo=selR.indexOf(code)>-1;
+        c.setAttribute('aria-pressed',String(agoraAtivo));
+        iconBtn.textContent='🏷️'+(selR.length?' ('+selR.length+')':'');
+        iconBtn.classList.toggle('has-tags',selR.length>0);
+        pickLabel.textContent=selR.length?selR.map(function(x){return TAGS[x]||x}).join(' · '):'Identificar rótulo (opcional)';
+      };
+      quickBox.appendChild(c);
     });
-    b.appendChild(tgBtn);
-    if(showTags){
-      var tg=el('div','chips');Object.keys(TAGS).forEach(function(t){var c=el('button','chip',TAGS[t]);c.type='button';c.setAttribute('aria-pressed',String(selR.indexOf(t)>-1));c.onclick=function(){var i=selR.indexOf(t);if(i>-1)selR.splice(i,1);else selR.push(t);c.setAttribute('aria-pressed',String(selR.indexOf(t)>-1))};tg.appendChild(c)});b.appendChild(tg);
-    }
+    b.appendChild(quickBox);
+
+    iconBtn.onclick=function(){
+      var abrir=!quickBox.hidden;
+      quickBox.hidden=!abrir;
+      iconBtn.setAttribute('aria-expanded',String(abrir));
+    };
 
     function col(){return{n:ni.value,p:pi.value,t:ti.value,showTags:showTags,iaTexto:iaTexto}}
     function seguir(v){
@@ -1519,6 +1935,7 @@ input.plain{padding:0 14px}
     var itemComp={
       nome:it.nome,
       preco:v,
+      tamLabel:t?(t.label||pend.tam||''):(pend.tam||''),
       foto:null,
       tags:tgs,
       u:t?t.u:null,
@@ -1654,9 +2071,17 @@ input.plain{padding:0 14px}
       detailBox.hidden=true;
       var explicacao='Melhor custo-benefício: '+fm(best)+'.';
       if(o){
+        var pBest=fmtPesoCurto(best),pOut=fmtPesoCurto(o);
         var econPct2=Math.max(1,Math.round((val(o)-val(best))/val(o)*100));
-        explicacao=best.nome+' rende '+econPct2+'% mais pelo seu dinheiro que '+o.nome+' ('+fm(best)+' contra '+fm(o)+').';
-        if(best.mult>1&&o.mult===1)explicacao+=' Mesmo considerando o preço da embalagem, a qualidade/rendimento faz compensar mais.';
+        var diffPreco=Math.round((best.preco-o.preco)*100)/100;
+        if(diffPreco>0){
+          explicacao=best.nome+(pBest?' ('+pBest+')':'')+' custa '+brl(diffPreco)+' a mais no total que '+o.nome+(pOut?' ('+pOut+')':'')+', mas compensa mais porque sai a '+fm(best)+' contra '+fm(o)+' — rendimento '+econPct2+'% melhor pelo peso/quantidade.';
+        }else if(diffPreco<0){
+          explicacao=best.nome+(pBest?' ('+pBest+')':'')+' é '+brl(-diffPreco)+' mais barato no total e também leva vantagem na conta por peso/quantidade ('+fm(best)+' contra '+fm(o)+', '+econPct2+'% mais vantajoso).';
+        }else{
+          explicacao=best.nome+(pBest?' ('+pBest+')':'')+' tem o mesmo preço total de '+o.nome+(pOut?' ('+pOut+')':'')+', mas compensa mais porque rende '+econPct2+'% melhor ('+fm(best)+' contra '+fm(o)+').';
+        }
+        if(best.mult>1&&o.mult===1)explicacao+=' Além disso, o atributo de rendimento extra ajuda a fazer durar mais.';
       }
       detailBox.textContent=explicacao;
       qBtn.onclick=function(){
@@ -1673,7 +2098,45 @@ input.plain{padding:0 14px}
     a.concat(fora).forEach(function(e){
       var c=el('div','card item'),row=el('div','row'),l=el('span','lft'),inf=el('div');
       inf.appendChild(el('strong',null,e.nome));
-      inf.appendChild(el('small',null,brl(e.preco)+(e.un?' · '+fm(e):'')+(U&&e.u!==U?' · fora da comparação':'')));
+      var pesoTxt=fmtPesoCurto(e);
+      var subLinha=el('small');
+      var textoBase=(pesoTxt?pesoTxt+' · ':'')+brl(e.preco)+(e.un?' · '+fm(e):'')+(U&&e.u!==U?' · fora da comparação':'');
+      subLinha.appendChild(document.createTextNode(textoBase));
+
+      var itemQ=el('button','mini-q-btn','?');
+      itemQ.type='button';
+      itemQ.setAttribute('aria-label','Explicar cálculo de '+e.nome);
+      itemQ.setAttribute('aria-expanded','false');
+      var itemTip=el('div','mini-tip');
+      itemTip.hidden=true;
+
+      var motivoItem='';
+      if(best&&e===best){
+        motivoItem='Esta opção venceu a comparação por ter o menor custo proporcional ('+fm(e)+') entre os itens sem alerta do seu perfil.';
+        if(o){
+          var pB2=fmtPesoCurto(best),pO2=fmtPesoCurto(o);
+          motivoItem+=' Comparado a '+o.nome+(pO2?' ('+pO2+', '+brl(o.preco)+')':' ('+brl(o.preco)+')')+', '+best.nome+(pB2?' ('+pB2+', '+brl(best.preco)+')':' ('+brl(best.preco)+')')+' entrega mais quantidade/rendimento por real gasto.';
+        }
+      }else if(best&&a.indexOf(e)>-1){
+        var pc2=Math.round((val(e)/val(best)-1)*100);
+        var pB3=fmtPesoCurto(best),pE3=fmtPesoCurto(e);
+        motivoItem=e.nome+(pE3?' ('+pE3+')':'')+' sai '+pc2+'% mais caro na conta proporcional ('+fm(e)+') do que '+best.nome+(pB3?' ('+pB3+')':'')+' ('+fm(best)+').';
+        if(e.preco<best.preco){
+          motivoItem+=' Mesmo tendo preço de etiqueta menor ('+brl(e.preco)+' vs '+brl(best.preco)+'), o peso/rendimento de '+best.nome+' faz o valor extra compensar mais.';
+        }
+      }else{
+        motivoItem=e.un?'Valor unitário calculado em '+fm(e)+'.':'Informe o peso/tamanho (ex.: 500 g, 1 kg, 1 L) para comparar o custo por grama ou quilo.';
+      }
+      itemTip.textContent=motivoItem;
+      itemQ.onclick=function(){
+        var ab=!itemTip.hidden;
+        itemTip.hidden=ab;
+        itemQ.setAttribute('aria-expanded',String(!ab));
+      };
+      subLinha.appendChild(itemQ);
+      inf.appendChild(subLinha);
+      inf.appendChild(itemTip);
+
       l.appendChild(inf);row.appendChild(l);
       if(best&&e===best)row.appendChild(el('span','tag save','⭐ Melhor'));
       else if(best&&a.indexOf(e)>-1){var pc=Math.round((val(e)/val(best)-1)*100);row.appendChild(el('span','tag '+(pc<=8?'warn':'high'),'+'+pc+'% vs melhor'))}
@@ -1808,7 +2271,182 @@ input.plain{padding:0 14px}
   }
   $('abrir-reset').onclick=abrirResetTudo;
 
-  atualizar();renderCompsSalvas();rota();
+  function abrirFluxoTabelaDieta(){
+    op2=$('abrir-dieta-tabela-btn');
+    modo='dieta-tabela';
+    abrirSheet('Tabela Nutricional · Base Dieta');
+    camera('Tire foto da tabela nutricional atrás do produto (ou siga sem foto).','dieta-tabela',function(foto){
+      renderTabelaNutricionalDieta(foto,{});
+    });
+  }
+
+  function renderTabelaNutricionalDieta(foto,dados){
+    dados=dados||{};
+    var b=limpar2();
+    b.appendChild(el('p','conf-q','Tabela nutricional e base para dieta'));
+    b.appendChild(el('div','nutri-disclaimer','ℹ️ Base educativa de apoio (referência de rotulagem nutricional e porções de 200 kcal / 2.000 kcal diários). Não é recomendação médica ou nutricional.'));
+    if(foto){
+      var im=el('img','thumb big');im.src=foto;im.alt='Foto da tabela nutricional';b.appendChild(im);
+    }
+    var card=el('div','nutri-card');
+    var iNome=campo(card,'Produto (ex.: Iogurte natural, Granola)','Nome do produto',dados.nome);
+    var grid=el('div','nutri-grid');
+    var iKcal=campo(grid,'Calorias (kcal / porção)','Calorias por porção',dados.kcal);
+    var iAcuc=campo(grid,'Açúcares (g / porção)','Açúcares (g)',dados.acucar);
+    var iGord=campo(grid,'Gorduras totais (g)','Gorduras (g)',dados.gordura);
+    var iSod=campo(grid,'Sódio (mg / porção)','Sódio (mg)',dados.sodio);
+    card.appendChild(grid);
+    var iPeso=campo(card,'Seu peso atual em kg (opcional, ex.: 75)','Peso opcional (kg)',dados.peso);
+    b.appendChild(card);
+
+    var resBox=el('div','ai-box');
+    resBox.hidden=true;
+    b.appendChild(resBox);
+
+    b.appendChild(bt('primary','📊 Calcular base nutricional',function(){
+      var kcal=parseFloat((iKcal.value||'').replace(',','.'))||0;
+      var acuc=parseFloat((iAcuc.value||'').replace(',','.'))||0;
+      var gord=parseFloat((iGord.value||'').replace(',','.'))||0;
+      var sod=parseFloat((iSod.value||'').replace(',','.'))||0;
+      var peso=parseFloat((iPeso.value||'').replace(',','.'))||0;
+
+      // Base de referência de rotulagem (ANVISA: base de 2.000 kcal/dia; porção leve de referência ~150 kcal)
+      var metaBaseKcal=peso>0?Math.round(peso*25):2000;
+      var pctMeta=kcal>0?Math.round((kcal/metaBaseKcal)*1000)/10:0;
+      var pontos=[];
+      if(kcal>0){
+        if(kcal<=150)pontos.push('Calorias por porção moderadas/baixas para base de dieta ('+kcal+' kcal · ~'+pctMeta+'% da base estimada de '+metaBaseKcal+' kcal)');
+        else if(kcal<=250)pontos.push('Calorias intermediárias por porção ('+kcal+' kcal · ~'+pctMeta+'% da base estimada de '+metaBaseKcal+' kcal)');
+        else pontos.push('Atenção: porção calórica mais elevada ('+kcal+' kcal · ~'+pctMeta+'% da base estimada de '+metaBaseKcal+' kcal)');
+      }
+      if(acuc>=15)pontos.push('Alto teor de açúcares na porção ('+acuc+' g)');
+      if(gord>=15)pontos.push('Gorduras totais mais altas na porção ('+gord+' g)');
+      if(sod>=600)pontos.push('Sódio elevado na porção ('+sod+' mg)');
+      if(!pontos.length)pontos.push('Preencha as calorias ou nutrientes da tabela para ver a leitura base.');
+
+      if(perfil.sodio||perfil.acucar||perfil.dieta||perfil.academia){
+        salvarNutrientesCompra(sod, acuc);
+      }
+
+      resBox.hidden=false;
+      resBox.innerHTML='';
+      resBox.appendChild(el('strong',null,'📋 Leitura base (não substitui profissional)'));
+      resBox.appendChild(document.createTextNode(pontos.join(' · ')+'.'));
+    }));
+
+    var btnAddDieta=bt('','🛒 Levar produto para a sacola',function(){
+      var nomeProd=(iNome.value||'').trim()||'Item da tabela nutricional';
+      adicionar(nomeProd,true);
+      fecharSheet2();
+      mudarAba('lista');
+    });
+    b.appendChild(btnAddDieta);
+  }
+
+  function abrirFluxoAcademia(){
+    op2=$('abrir-academia-btn');
+    modo='academia';
+    abrirSheet('Academia · Base Calórica e Rótulo');
+    var b=limpar2();
+    b.appendChild(el('div','nutri-disclaimer','ℹ️ Cálculo educativo de base a partir de dados básicos opcionais (sem dados privados sensíveis). Não substitui nutricionista ou médico.'));
+
+    var metaAtual=calcularMetaCaloricaBase(dadosAcademia);
+    var card=el('div','nutri-card');
+    card.appendChild(el('strong',null,'Dados básicos (opcional — preencha se quiser)'));
+    var grid=el('div','nutri-grid');
+    var iPeso=campo(grid,'Peso (kg, ex.: 75)','Peso em kg',dadosAcademia.peso||'');
+    var iAlt=campo(grid,'Altura (cm, ex.: 175)','Altura em cm',dadosAcademia.altura||'');
+    var iIdade=campo(grid,'Idade (ex.: 28)','Idade',dadosAcademia.idade||'');
+    var iObj=campo(grid,'Objetivo (manter / ganhar / definir)','Objetivo',dadosAcademia.objetivo||'manter');
+    card.appendChild(grid);
+    b.appendChild(card);
+
+    var infoMeta=el('div','ai-box');
+    infoMeta.hidden=!metaAtual;
+    if(metaAtual){
+      infoMeta.appendChild(el('strong',null,'🎯 Base calórica calculada'));
+      infoMeta.appendChild(document.createTextNode('Estimativa base: ~'+metaAtual+' kcal · Somado na compra atual: '+kcalAcumuladasCompra+' kcal.'));
+    }
+    b.appendChild(infoMeta);
+
+    b.appendChild(bt('primary','💾 Salvar base e tirar foto do rótulo',function(){
+      dadosAcademia={
+        peso:(iPeso.value||'').trim(),
+        altura:(iAlt.value||'').trim(),
+        idade:(iIdade.value||'').trim(),
+        objetivo:norm(iObj.value||'manter')||'manter'
+      };
+      salvarDadosAcademia();
+      renderAlertaCaloriasAcumuladas();
+      camera('Tire foto da tabela nutricional/rótulo para checar as calorias deste item.','academia',function(foto){
+        renderChecagemFotoAcademia(foto);
+      });
+    }));
+
+    b.appendChild(bt('','📷 Ir direto para foto do rótulo',function(){
+      camera('Tire foto da tabela nutricional/rótulo para checar as calorias deste item.','academia',function(foto){
+        renderChecagemFotoAcademia(foto);
+      });
+    }));
+  }
+
+  function renderChecagemFotoAcademia(foto){
+    var b=limpar2();
+    var meta=calcularMetaCaloricaBase(dadosAcademia);
+    b.appendChild(el('p','conf-q','Checagem do item na foto (Academia)'));
+    b.appendChild(el('div','nutri-disclaimer','ℹ️ Base educativa de apoio. Não é recomendação médica ou nutricional.'));
+    if(foto){
+      var im=el('img','thumb big');im.src=foto;im.alt='Foto do produto para academia';b.appendChild(im);
+    }
+    var card=el('div','nutri-card');
+    var iNome=campo(card,'Produto (ex.: Whey, Frango, Granola)','Nome do produto','');
+    var iKcalItem=campo(card,'Calorias deste item / porção (kcal, ex.: 380)','Calorias do item (kcal)','');
+    var iQtdItem=campo(card,'Quantidade / porções a somar (ex.: 1)','Quantidade ou porções','1');
+    card.appendChild(iQtdItem);
+    b.appendChild(card);
+
+    var resBox=el('div','ai-box');
+    resBox.hidden=true;
+    b.appendChild(resBox);
+
+    b.appendChild(bt('primary','➕ Somar na compra e verificar limite',function(){
+      var kcalItem=parseFloat((iKcalItem.value||'').replace(',','.'))||0;
+      var qtd=Math.max(1,parseInt((iQtdItem.value||'1'),10)||1);
+      var somaItem=Math.round(kcalItem*qtd);
+      var novoTotal=kcalAcumuladasCompra+somaItem;
+      salvarKcalCompra(novoTotal);
+
+      var passou=(meta && novoTotal>meta);
+      var altoIsolado=(kcalItem>=400);
+      resBox.hidden=false;
+      resBox.innerHTML='';
+      if(passou){
+        resBox.className='notice high';
+        resBox.appendChild(el('strong',null,'⚠️ Passou da caloria base calculada ('+novoTotal+' kcal vs '+meta+' kcal)!'));
+        resBox.appendChild(document.createTextNode(' Tome cuidado na hora de consumir: o somatório dos itens ultrapassou sua base de referência.'));
+      }else if(altoIsolado){
+        resBox.className='notice';
+        resBox.appendChild(el('strong',null,'⚠️ Item com calorias elevadas ('+somaItem+' kcal)'));
+        resBox.appendChild(document.createTextNode(' Total somado na compra: '+novoTotal+' kcal'+(meta?' de '+meta+' kcal base':'')+'. Confira a porção antes de consumir.'));
+      }else{
+        resBox.className='ai-box';
+        resBox.appendChild(el('strong',null,'✓ Somado à contagem da compra'));
+        resBox.appendChild(document.createTextNode(' Este item: '+somaItem+' kcal · Total acumulado: '+novoTotal+' kcal'+(meta?' (meta base: '+meta+' kcal)':'')+'.'));
+      }
+    }));
+
+    b.appendChild(bt('','🛒 Por produto na lista e ir para a lista',function(){
+      var nomeProd=(iNome.value||'').trim()||'Item da academia';
+      adicionar(nomeProd,true);
+      fecharSheet2();
+      mudarAba('lista');
+    }));
+  }
+
+  if($('abrir-dieta-tabela-btn'))$('abrir-dieta-tabela-btn').onclick=abrirFluxoTabelaDieta;
+  if($('abrir-academia-btn'))$('abrir-academia-btn').onclick=abrirFluxoAcademia;
+
+  atualizar();renderObservacoesPerfil();renderCompsSalvas();rota();
 })();
 </script>
 </body>

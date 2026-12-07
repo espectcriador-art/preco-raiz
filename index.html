@@ -175,6 +175,20 @@ input.plain{padding:0 14px}
 .ptt-btn.holding{background:var(--high);border-color:var(--high);transform:scale(.98)}
 .ptt-transcript{min-height:22px;font-size:14px;color:var(--ink);font-weight:500}
 
+.win-banner{background:var(--mint);border:1.5px solid var(--primary);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.win-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.win-left{display:flex;align-items:center;gap:10px;min-width:0}
+.win-badge-ico{width:42px;height:42px;border-radius:14px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-size:20px;flex:none}
+.win-name{font-weight:700;font-size:16px;color:var(--ink)}
+.win-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.win-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--chip-gb)}
+.help-q-btn{width:34px;height:34px;border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font:700 15px Figtree,sans-serif;cursor:pointer;flex:none;display:grid;place-items:center}
+.help-q-btn[aria-expanded=true]{background:var(--primary);color:var(--on-primary)}
+.win-detail{background:var(--surface);border:1px dashed var(--chip-gb);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--text)}
+.danger-box{background:var(--high-bg);border:1.5px solid var(--high);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.danger-btn{border-color:var(--high);color:var(--high)}
+.danger-btn.solid{background:var(--high);color:#fff}
+
 .modal-summary{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat-box{background:var(--sand);border-radius:12px;padding:10px 12px}
@@ -218,7 +232,11 @@ input.plain{padding:0 14px}
         <button type="button" class="pill-btn" id="abrir-historico">
           🧾 Histórico
         </button>
+        <button type="button" class="pill-btn danger-btn" id="abrir-reset" title="Apaga todos os dados de teste salvos no aparelho">
+          🗑️ Apagar tudo
+        </button>
       </div>
+      <p class="hint" style="margin-top:10px;margin-bottom:0">🔒 Nada é enviado para nuvem: tudo fica salvo apenas neste aparelho.</p>
     </div>
 
     <div id="aviso" role="status" aria-live="polite" hidden></div>
@@ -1427,13 +1445,50 @@ input.plain{padding:0 14px}
 
     box.appendChild(el('p','sec-title','Opções na comparação ('+comp.length+')'));
     if(best){
-      var o=a.filter(function(e){return e!==best})[0],txt='Melhor custo-benefício: '+fm(best)+'.';
+      var o=a.filter(function(e){return e!==best})[0];
+      var banner=el('div','win-banner');
+      var topRow=el('div','win-top');
+      var leftBox=el('div','win-left');
+      leftBox.appendChild(el('div','win-badge-ico','🏆'));
+      var txtCol=el('div');
+      txtCol.appendChild(el('div','win-name','Compensa mais: '+best.nome));
+      var chipsRow=el('div','win-stats');
       if(o){
-        var econPct=Math.round((val(o)-val(best))/val(o)*100);
-        txt=best.nome+' rende '+econPct+'% mais pelo seu dinheiro que '+o.nome+' ('+fm(best)+' contra '+fm(o)+').';
-        if(best.mult>1&&o.mult===1)txt+=' Mesmo considerando o preço da embalagem, a qualidade/rendimento faz compensar mais.';
+        var econPct=Math.max(1,Math.round((val(o)-val(best))/val(o)*100));
+        chipsRow.appendChild(el('span','win-chip','📈 Rende +'+econPct+'%'));
+        chipsRow.appendChild(el('span','win-chip','💰 '+brl(best.preco)+' vs '+brl(o.preco)));
+      }else{
+        chipsRow.appendChild(el('span','win-chip','💰 '+fm(best)));
       }
-      box.appendChild(nota('save','Compensa mais: '+best.nome,txt));
+      if(best.mult>1){
+        chipsRow.appendChild(el('span','win-chip','✨ Rendimento extra'));
+      }
+      txtCol.appendChild(chipsRow);
+      leftBox.appendChild(txtCol);
+      topRow.appendChild(leftBox);
+
+      var qBtn=el('button','help-q-btn','?');
+      qBtn.type='button';
+      qBtn.setAttribute('aria-label','Ver explicação da comparação');
+      qBtn.setAttribute('aria-expanded','false');
+      var detailBox=el('div','win-detail');
+      detailBox.hidden=true;
+      var explicacao='Melhor custo-benefício: '+fm(best)+'.';
+      if(o){
+        var econPct2=Math.max(1,Math.round((val(o)-val(best))/val(o)*100));
+        explicacao=best.nome+' rende '+econPct2+'% mais pelo seu dinheiro que '+o.nome+' ('+fm(best)+' contra '+fm(o)+').';
+        if(best.mult>1&&o.mult===1)explicacao+=' Mesmo considerando o preço da embalagem, a qualidade/rendimento faz compensar mais.';
+      }
+      detailBox.textContent=explicacao;
+      qBtn.onclick=function(){
+        var aberto=!detailBox.hidden;
+        detailBox.hidden=aberto;
+        qBtn.setAttribute('aria-expanded',String(!aberto));
+      };
+      topRow.appendChild(qBtn);
+      banner.appendChild(topRow);
+      banner.appendChild(detailBox);
+      box.appendChild(banner);
     }else box.appendChild(nota('high','Nenhuma opção livre de alertas','Todas as opções conflitam com seu perfil alimentar.'));
 
     a.concat(fora).forEach(function(e){
@@ -1539,6 +1594,40 @@ input.plain{padding:0 14px}
     b.appendChild(bt('primary','Confirmar valor',function(){var v=ler(i.value);if(v.length===1)gravar(it,v[0]);else passoAjuste(it,x,'Digite um único preço, como 7,90.')}));
     b.appendChild(bt('','Voltar',function(){passoLeitura(it)}));
   }
+
+  function abrirResetTudo(){
+    op2=$('abrir-reset');modo='reset';
+    abrirSheet('Apagar dados do aparelho');
+    var b=limpar2();
+    var box=el('div','danger-box');
+    box.appendChild(el('strong',null,'🗑️ Limpar todos os testes e históricos'));
+    box.appendChild(el('small',null,'Este app não usa nuvem: os dados ficam apenas neste aparelho. Ao confirmar, serão apagados mercados recentes, histórico de compras, preços salvos, itens aprendidos e perfil alimentar.'));
+    b.appendChild(box);
+    b.appendChild(bt('danger-btn solid','Confirmar e apagar tudo agora',function(){
+      var chaves=['pr:recentes','pr:historico','pr:compras','pr:catalogo','pr:perfil','pr:ia_quota'];
+      chaves.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+      recentes=['Supermercado Bom Preço','Mercado do Zé'];
+      hist={};
+      comprasSalvas=[];
+      catalogoAprendido={};
+      perfil={};
+      itens=[];
+      comp=[];
+      compAberta=false;
+      selTags=[];
+      selR=[];
+      mercadoAtual='';
+      busca.value='';
+      atualizarBadge();
+      renderRotulo();
+      renderPerfil();
+      atualizar();
+      fecharSheet2();
+      location.hash='mercado';
+      mostrarAviso('ok','Tudo apagado com sucesso','Dados locais limpos. Nenhum dado foi salvo na nuvem.');
+    }));
+  }
+  $('abrir-reset').onclick=abrirResetTudo;
 
   atualizar();rota();
 })();

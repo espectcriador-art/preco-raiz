@@ -182,7 +182,9 @@ input.plain{padding:0 14px}
 .win-name{font-weight:700;font-size:16px;color:var(--ink)}
 .win-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .win-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--chip-gb)}
-.help-q-btn{width:34px;height:34px;border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font:700 15px Figtree,sans-serif;cursor:pointer;flex:none;display:grid;place-items:center}
+.help-q-btn{width:30px;height:30px;border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font:700 14px Figtree,sans-serif;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.step-head{display:flex;align-items:center;justify-content:center;gap:8px}
+.step-tip{background:var(--sand);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--ink);max-width:340px}
 .help-q-btn[aria-expanded=true]{background:var(--primary);color:var(--on-primary)}
 .win-detail{background:var(--surface);border:1px dashed var(--chip-gb);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--text)}
 .danger-box{background:var(--high-bg);border:1.5px solid var(--high);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -275,8 +277,7 @@ input.plain{padding:0 14px}
           <label class="field" style="margin:0" id="comp-titulo">⚖️ Comparando opções</label>
           <button type="button" class="pill-btn" id="fechar-comp-btn">✕ Fechar comparação</button>
         </div>
-        <p class="hint">Fale cada opção (ex.: <em>"Papel higiênico Neve 12 rolos 60 metros folha dupla, 24 e 90"</em>).</p>
-        <button type="button" class="btn primary" id="voz-comp-btn">🎙️ Adicionar opção por voz</button>
+        <button type="button" class="btn primary" id="voz-comp-btn">🎙️ Falar opção</button>
         <div style="display:flex;gap:8px;margin-top:10px">
           <button type="button" class="btn" id="dig-comp-btn" style="min-height:46px;font-size:15px">⌨️ Digitar opção</button>
           <button type="button" class="btn" id="ia-foto-comp-btn" style="min-height:46px;font-size:15px">📷 Foto + IA</button>
@@ -440,7 +441,7 @@ input.plain{padding:0 14px}
       busca.value="Local detectado ("+lat+", "+lon+")";
       aviso.hidden=true;
       atualizar();
-      mostrarAviso("ok","Localização lida uma vez","GPS encerrado logo após a leitura. Toque em Continuar ou edite o nome se quiser.");
+      mostrarAviso("ok","Localização encontrada","Toque em Continuar ou edite o nome se quiser.");
     },function(err){
       det.disabled=false;$("detectar-txt").textContent="Usar GPS";
       var msg=err&&err.code===1?"A permissão foi negada.":err&&err.code===3?"A leitura demorou demais.":"Não foi possível obter o local.";
@@ -1175,7 +1176,6 @@ input.plain{padding:0 14px}
   }
 
   function renderEtapaSegurarFalar(opcoes){
-    // opcoes: { etapaLabel, titulo, exemplo, botaoTexto, aoProcessarTexto, aoFalhar, permitirPular }
     pararGravacaoAtiva();
     var b=limpar2();
     var panel=document.querySelector('#sheet2 .panel');
@@ -1189,27 +1189,40 @@ input.plain{padding:0 14px}
     statusPill.appendChild(statusTxt);
     box.appendChild(statusPill);
 
-    box.appendChild(el('p','conf-q',opcoes.etapaLabel+' — '+opcoes.titulo));
-    if(opcoes.exemplo)box.appendChild(el('p','hint',opcoes.exemplo));
-
-    var previa=el('div','ptt-transcript','');
-    box.appendChild(previa);
+    var headRow=el('div','step-head');
+    headRow.appendChild(el('p','conf-q',opcoes.etapaLabel+' — '+opcoes.titulo));
+    var tipBox=el('div','step-tip');
+    tipBox.hidden=true;
+    if(opcoes.exemplo){
+      tipBox.textContent=opcoes.exemplo;
+      var qBtn=el('button','help-q-btn','?');
+      qBtn.type='button';
+      qBtn.setAttribute('aria-label','Ver exemplo');
+      qBtn.setAttribute('aria-expanded','false');
+      qBtn.onclick=function(){
+        var aberto=!tipBox.hidden;
+        tipBox.hidden=aberto;
+        qBtn.setAttribute('aria-expanded',String(!aberto));
+      };
+      headRow.appendChild(qBtn);
+    }
+    box.appendChild(headRow);
+    if(opcoes.exemplo)box.appendChild(tipBox);
 
     var pttBtn=el('button','ptt-btn','🎙️ Segure para falar');
     pttBtn.type='button';
     box.appendChild(pttBtn);
 
-    box.appendChild(el('p','hint','Solte quando terminar de falar. Nada entra antes de você falar e soltar.'));
     b.appendChild(box);
 
     if(opcoes.permitirPular){
-      b.appendChild(bt('','Pular tamanho e continuar',function(){
+      b.appendChild(bt('','Pular tamanho',function(){
         pararGravacaoAtiva();
         opcoes.aoPular();
       }));
     }
 
-    b.appendChild(bt('','Digitar esta etapa',function(){
+    b.appendChild(bt('','Digitar',function(){
       pararGravacaoAtiva();
       opcoes.aoDigitar();
     }));
@@ -1222,11 +1235,10 @@ input.plain{padding:0 14px}
       if(segurando||finalizado)return;
       segurando=true;
       textoFinal="";
-      previa.textContent="Escutando…";
       statusPill.classList.add('recording');
-      statusTxt.textContent="GRAVANDO AGORA (solte para enviar)";
+      statusTxt.textContent="Gravando agora";
       pttBtn.classList.add('holding');
-      pttBtn.textContent="🔴 Gravando… Solte para parar";
+      pttBtn.textContent="🔴 Gravando agora — solte para falar";
 
       var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
       var rec=new SR();
@@ -1245,14 +1257,11 @@ input.plain{padding:0 14px}
           else parcial+=alt+" ";
         }
         textoFinal=(consolidado+parcial).trim();
-        previa.textContent=textoFinal?('Ouvi: "'+textoFinal+'"'):'Escutando…';
       };
 
       rec.onerror=function(e){
-        var msg=e.error==='not-allowed'||e.error==='service-not-allowed'
-          ?'Microfone bloqueado nas permissões do navegador. Libere o microfone ou digite.'
-          :'Não deu para entender o áudio. Segure o botão de novo para tentar.';
-        previa.textContent=msg;
+        statusTxt.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'
+          ?'Microfone bloqueado':'Tente de novo';
       };
 
       rec.onend=function(){
@@ -1263,10 +1272,10 @@ input.plain{padding:0 14px}
         if(finalizado)return;
         if(textoFinal.trim()){
           finalizado=true;
-          statusTxt.textContent="Áudio captado";
+          statusTxt.textContent="Pronto — segure o botão para falar";
           opcoes.aoProcessarTexto(textoFinal.trim());
         }else if(!segurando){
-          statusTxt.textContent="Nada captado — segure de novo para falar";
+          statusTxt.textContent="Pronto — segure o botão para falar";
         }
       };
 
@@ -1276,8 +1285,7 @@ input.plain{padding:0 14px}
         statusPill.classList.remove('recording');
         pttBtn.classList.remove('holding');
         pttBtn.textContent="🎙️ Segure para falar";
-        statusTxt.textContent="Erro ao abrir microfone";
-        previa.textContent="Não foi possível iniciar o microfone agora. Tente segurar novamente ou digitar.";
+        statusTxt.textContent="Pronto — segure o botão para falar";
       }
     }
 
@@ -1287,7 +1295,6 @@ input.plain{padding:0 14px}
       statusPill.classList.remove('recording');
       pttBtn.classList.remove('holding');
       pttBtn.textContent="🎙️ Segure para falar";
-      statusTxt.textContent="Finalizando gravação…";
       if(gravacaoAtiva){
         try{gravacaoAtiva.stop()}catch(err){}
       }
@@ -1297,8 +1304,7 @@ input.plain{padding:0 14px}
           finalizado=true;
           opcoes.aoProcessarTexto(textoFinal.trim());
         }else{
-          statusTxt.textContent="Não ouvi nada — segure para tentar de novo";
-          previa.textContent="Dica: mantenha o dedo pressionado enquanto fala e solte ao terminar.";
+          statusTxt.textContent="Pronto — segure o botão para falar";
         }
       },220);
     }
@@ -1315,7 +1321,7 @@ input.plain{padding:0 14px}
     renderEtapaSegurarFalar({
       etapaLabel:'1/3',
       titulo:'Fale o nome do produto',
-      exemplo:'Ex.: "Papel Neve folha dupla" ou "Arroz Camil"',
+      exemplo:'Ex.: Papel Neve ou Arroz Camil',
       aoProcessarTexto:function(txt){
         var nome=limparNomeFalado(txt);
         if(!nome||nome.length<2){
@@ -1335,8 +1341,8 @@ input.plain{padding:0 14px}
   function passoVozPreco(destino, dados){
     renderEtapaSegurarFalar({
       etapaLabel:'2/3',
-      titulo:'Fale o preço de "'+dados.n+'"',
-      exemplo:'Ex.: "24 e 90", "27,90" ou "15 reais"',
+      titulo:'Fale o preço',
+      exemplo:'Ex.: 24 e 90 ou 27,90',
       aoProcessarTexto:function(txt){
         var vals=ler(txt);
         var pNum=vals.length?vals[0]:falaPreco(txt);
@@ -1357,8 +1363,8 @@ input.plain{padding:0 14px}
   function passoVozTamanho(destino, dados){
     renderEtapaSegurarFalar({
       etapaLabel:'3/3',
-      titulo:'Fale o tamanho de "'+dados.n+'"',
-      exemplo:'Ex.: "12 rolos de 60 metros", "5 kg", "1 litro" (ou toque em Pular tamanho)',
+      titulo:'Fale o tamanho',
+      exemplo:'Ex.: 5 kg, 1 litro ou 12x60 m',
       permitirPular:true,
       aoPular:function(){
         dados.t='';
@@ -1408,7 +1414,7 @@ input.plain{padding:0 14px}
 
     if(foto){
       var im=el('img','thumb big');im.src=foto;im.alt='Foto temporária';b.appendChild(im);
-      b.appendChild(el('p','hint','🗑️ A foto é descartada após confirmar para não pesar a memória do celular.'));
+      b.appendChild(el('p','hint','A foto é apagada após confirmar.'));
     }
 
     var ni=campo(b,'Produto e marca (ex.: Papel Neve folha dupla)','Nome e marca',k.n);
@@ -1481,7 +1487,7 @@ input.plain{padding:0 14px}
   function pratDados(foto,rows,msg){
     var b=limpar2();if(msg)b.appendChild(nota('warn','Atenção',msg));
     if(foto){var im=el('img','thumb big');im.src=foto;im.alt='Foto da prateleira';b.appendChild(im)}
-    b.appendChild(el('p','hint','Uma linha por produto da prateleira: nome, preço e tamanho (opcional).'));
+    b.appendChild(el('p','hint','Preencha nome, preço e tamanho.'));
     var ins=rows.map(function(r){var d=el('div','card item');b.appendChild(d);return{n:campo(d,'Produto e marca','Nome do produto',r.n),p:campo(d,'Preço, ex.: 7,90','Preço',r.p),t:campo(d,'Tamanho, ex.: 500 g ou 12x60 m','Tamanho',r.t)}});
     function col(){return ins.map(function(x){return{n:x.n.value,p:x.p.value,t:x.t.value}})}
     b.appendChild(bt('','+ Mais um produto',function(){pratDados(foto,col().concat([{}]))}));
@@ -1733,14 +1739,14 @@ input.plain{padding:0 14px}
   function processar(it,v){if(!v.length)passoLeitura(it,'Não encontrei nenhum preço. Digite valores como 7,90.');else if(v.length===1)passoConfirma(it,v[0]);else passoEscolha(it,v)}
   function passoLeitura(it,msg){
     var b=limpar2();if(msg)b.appendChild(nota('warn','Leitura incerta',msg));
-    b.appendChild(el('p','hint','Digite os preços que aparecem perto de “'+it.nome+'”.'));
+    b.appendChild(el('p','hint','Digite o preço de “'+it.nome+'”.'));
     var i=el('input','plain');i.type='text';i.placeholder='Ex.: 7,90 8,49 7,49';i.setAttribute('aria-label','Preços lidos');b.appendChild(i);
     b.appendChild(bt('primary','Ler preços',function(){processar(it,ler(i.value))}));
     b.appendChild(bt('','Simular leitura (teste)',function(){var r=ref(it.nome)||10;processar(it,[r*.92,r*1.04,r*1.15].map(function(x){return Math.round(x*100)/100}))}));
   }
   function passoEscolha(it,v){
     var b=limpar2();b.appendChild(el('p','conf-q','Encontrei '+v.length+' preços. Qual é o de “'+it.nome+'”?'));
-    b.appendChild(el('p','hint','Toque no preço correto. Nada é salvo antes do seu toque.'));
+    b.appendChild(el('p','hint','Toque no preço certo.'));
     v.forEach(function(x){b.appendChild(bt('',brl(x),function(){gravar(it,x)}))});
     b.appendChild(bt('','Associar a outro item',function(){passoOutro(it,v)}));
     b.appendChild(bt('','Nenhum deles: ajustar valor',function(){passoAjuste(it,'')}));

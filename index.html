@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Preço Raiz">
 <title>Preço Raiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
@@ -161,6 +165,12 @@ input.plain{padding:0 14px}
 .ai-box strong{display:block;margin-bottom:4px}
 .quota-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--sand);padding:4px 10px;border-radius:999px;border:1px solid var(--edge)}
 .comp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.modal-summary{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-box{background:var(--sand);border-radius:12px;padding:10px 12px}
+.stat-box small{display:block;color:var(--muted);font-size:12px}
+.stat-box strong{font-size:18px;color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -193,7 +203,10 @@ input.plain{padding:0 14px}
           <span id="detectar-txt">Usar GPS</span>
         </button>
         <button type="button" class="pill-btn" id="abrir-mercados">
-          📋 Escolher da lista ou recentes
+          📋 Mercados
+        </button>
+        <button type="button" class="pill-btn" id="abrir-historico">
+          🧾 Histórico
         </button>
       </div>
     </div>
@@ -693,12 +706,60 @@ input.plain{padding:0 14px}
     if(conf(it.nome))a.appendChild(el('span','pill','✓ Confirmado'));
     return a;
   }
+  var comprasSalvas=[];
+  try{comprasSalvas=JSON.parse(localStorage.getItem('pr:compras')||'[]')||[]}catch(e){comprasSalvas=[]}
+  function salvarCompras(){try{localStorage.setItem('pr:compras',JSON.stringify(comprasSalvas.slice(0,30)))}catch(e){}}
+
   function renderCartSheet(){
     var c=calcCarrinho(),s=stC(c),b=$('sheet2-body'),np=itens.filter(function(i){return i.cart}).length;b.innerHTML='';
-    b.appendChild(el('p','sec-title',np+' de '+itens.length+' itens da lista no carrinho'));
+    b.appendChild(el('p','sec-title',np+' de '+itens.length+' itens no carrinho'));
     var pg=el('div','prog'),bar=el('i');bar.style.width=(itens.length?np/itens.length*100:0)+'%';pg.appendChild(bar);b.appendChild(pg);
     if(s)b.appendChild(nota(s.cl,s.ico+' '+s.lab+': '+s.txt,'Total '+brl(c.tot)+' contra '+brl(c.rt)+' na média de referência.'));
     else b.appendChild(el('p','hint','Coloque itens no carrinho para ver se a compra está valendo a pena.'));
+
+    if(np>0){
+      var finBtn=bt('primary','✅ Finalizar compra e salvar recibo',function(){
+        var itensCart=itens.filter(function(i){return i.cart}).map(function(i){
+          return {nome:i.nome,qtd:i.qtd,preco:preco(i.nome)||0};
+        });
+        var reg={
+          id:Date.now(),
+          data:new Date().toLocaleDateString('pt-BR'),
+          mercado:mercadoAtual,
+          total:c.tot,
+          refTotal:c.rt,
+          economia:c.rt?Math.round((c.rt-c.tot)*100)/100:0,
+          qtdItens:c.n,
+          itens:itensCart
+        };
+        comprasSalvas.unshift(reg);
+        salvarCompras();
+        itens=itens.filter(function(i){return !i.cart});
+        renderItens();
+        mostrarReciboFinalizado(reg);
+      });
+      b.appendChild(finBtn);
+
+      var shareBtn=bt('','📤 Compartilhar resumo (WhatsApp / texto)',function(){
+        var linhas=['🛒 *Resumo Preço Raiz — '+mercadoAtual+'*',''];
+        itens.filter(function(i){return i.cart}).forEach(function(i){
+          var p=preco(i.nome);
+          linhas.push('• '+i.nome+' ('+i.qtd+'x): '+(p?brl(p*i.qtd):'sem preço'));
+        });
+        linhas.push('','*Total:* '+brl(c.tot));
+        if(s&&s.dif>0)linhas.push('*Economia estimada:* '+brl(s.dif)+' 💚');
+        var texto=linhas.join('\n');
+        if(navigator.share){
+          navigator.share({title:'Compra Preço Raiz',text:texto}).catch(function(){});
+        }else if(navigator.clipboard){
+          navigator.clipboard.writeText(texto).then(function(){alert('Resumo copiado! Agora é só colar no WhatsApp.')});
+        }else{
+          alert(texto);
+        }
+      });
+      b.appendChild(shareBtn);
+    }
+
     [true,false].forEach(function(f){
       var g=itens.filter(function(i){return !!i.cart===f});if(!g.length)return;
       b.appendChild(el('p','sec-title',f?'No carrinho':'Ainda na lista'));
@@ -710,6 +771,58 @@ input.plain{padding:0 14px}
       });
     });
   }
+
+  function mostrarReciboFinalizado(reg){
+    $('sheet2-t').textContent='Compra salva!';
+    var b=limpar2();
+    b.appendChild(nota('save','Recibo registrado em '+reg.mercado,'Você pode consultar esta compra a qualquer momento em Histórico na tela inicial.'));
+    var box=el('div','modal-summary');
+    box.appendChild(el('strong',null,'Total pago: '+brl(reg.total)+' ('+reg.qtdItens+' itens)'));
+    if(reg.economia>0)box.appendChild(el('small',null,'Economia estimada vs média: '+brl(reg.economia)));
+    b.appendChild(box);
+    b.appendChild(bt('primary','Voltar para o início',function(){fecharSheet2();location.hash='mercado'}));
+  }
+
+  function abrirHistoricoCompras(){
+    op2=$('abrir-historico');modo='hist';
+    abrirSheet('Histórico e Economia');
+    var b=limpar2();
+    if(!comprasSalvas.length){
+      b.appendChild(el('p','hint','Nenhuma compra finalizada ainda. Quando terminar uma compra no carrinho, toque em "Finalizar compra" para acompanhar sua economia aqui.'));
+      return;
+    }
+    var totGasto=0,totEco=0;
+    comprasSalvas.forEach(function(c){totGasto+=c.total||0;if(c.economia>0)totEco+=c.economia});
+    var grid=el('div','stat-grid');
+    var s1=el('div','stat-box');s1.appendChild(el('small',null,'Total registrado'));s1.appendChild(el('strong',null,brl(totGasto)));
+    var s2=el('div','stat-box');s2.appendChild(el('small',null,'Economia acumulada'));s2.appendChild(el('strong',null,brl(totEco)));
+    grid.appendChild(s1);grid.appendChild(s2);b.appendChild(grid);
+
+    comprasSalvas.forEach(function(c){
+      var card=el('div','card item');
+      var row=el('div','row'),inf=el('div');
+      inf.appendChild(el('strong',null,c.mercado));
+      inf.appendChild(el('small',null,c.data+' · '+c.qtdItens+' itens'));
+      row.appendChild(inf);
+      row.appendChild(el('span','tag '+(c.economia>0?'save':'warn'),brl(c.total)));
+      card.appendChild(row);
+      if(c.economia>0)card.appendChild(el('small',null,'✓ Economizou '+brl(c.economia)+' neste mercado'));
+      var ac=el('div','acts');
+      var rep=el('button','chip','↻ Repetir lista neste mercado');rep.type='button';
+      rep.onclick=function(){
+        mercadoAtual=c.mercado;
+        busca.value=c.mercado;
+        itens=c.itens.map(function(i){return {nome:i.nome,qtd:i.qtd,tags:catTags(i.nome),cart:false}});
+        fecharSheet2();
+        mudarAba('lista');
+        location.hash='lista';
+      };
+      ac.appendChild(rep);
+      card.appendChild(ac);
+      b.appendChild(card);
+    });
+  }
+  $('abrir-historico').onclick=abrirHistoricoCompras;
 
   // Controle de limite diário gratuito de IA
   var IA_LIMITE_DIARIO=5;

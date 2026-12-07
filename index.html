@@ -861,60 +861,80 @@ input.plain{padding:0 14px}
   function parseFalaCompleta(textoBruto){
     var s=norm(textoBruto);
     var precoDetectado=null,tamDetectado="",resto=textoBruto;
+    var ordemInvalida=false,motivoOrdem="";
 
-    // 1. Detectar rolos + metros (ex: "12 rolos de 60 metros" -> "720 m")
-    var mRolosMetros=s.match(/(\d+)\s*rolos?\s*(?:de\s*|com\s*)?(\d+(?:[.,]\d+)?)\s*(metros?|m)/);
+    // 1. Detectar se falou preço no começo antes do produto/tamanho (ex: "24 e 90 papel neve 12 rolos")
+    var mPrecoInicio=s.match(/^(?:r\$\s*|por\s+|custa\s+|valor\s+)?\d+(?:[.,]\d{1,2})?(?:\s*(?:reais|real))?(?:\s+e\s+\d{1,2}(?:\s*centavos)?)?\s+(?:de\s+|do\s+|da\s+)?[a-z]/);
+    if(mPrecoInicio){
+      ordemInvalida=true;
+      motivoOrdem="Você falou o preço no começo. Fale primeiro o produto e o tamanho, e por último o preço.";
+    }
+
+    // 2. Detectar se falou tamanho depois de já ter falado preço com "reais" ou "centavos"
+    if(!ordemInvalida && /(?:reais|real|centavos)/.test(s) && /(?:reais|real|centavos).*\d+\s*(?:quilos?|kg|gramas?|gr|g|mililitros?|ml|litros?|lt|l|metros?|m|rolos?)/.test(s)){
+      ordemInvalida=true;
+      motivoOrdem="O tamanho veio depois do valor em reais. Fale primeiro produto e tamanho, depois o preço.";
+    }
+
+    // 3. Detectar rolos + metros (ex: "12 rolos de 60 metros" -> "12x60 m")
+    var mRolosMetros=s.match(/(\d+)\s*rolos?\s*(?:de\s*|com\s*)?(\d+(?:[.,]\d+)?)\s*(metros?|m)/);
     if(mRolosMetros){
-      var totalM=parseInt(mRolosMetros[1],10)*parseFloat(mRolosMetros[2].replace(',','.'));
-      tamDetectado=String(totalM).replace('.',',')+" m";
-      resto=resto.replace(new RegExp(mRolosMetros[1]+'\s*rolos?\s*(?:de\s*|com\s*)?'+mRolosMetros[2].replace(/[.,]/g,'[.,]')+'\s*(?:metros?|m)','i'),' ');
+      tamDetectado=mRolosMetros[1]+"x"+mRolosMetros[2].replace(".",",")+" m";
+      resto=resto.replace(new RegExp(mRolosMetros[1]+"\s*rolos?\s*(?:de\s*|com\s*)?"+mRolosMetros[2].replace(/[.,]/g,"[.,]")+"\s*(?:metros?|m)","i")," ");
     }else{
-      // 1b. Extrair tamanho/medida padrão (kg, g, L, ml, m, un)
-      var mTam=s.match(/(\d+(?:[.,]\d+)?)\s*(quilos?|kg|gramas?|gr|g|mililitros?|ml|litros?|lt|l|metros?|m|rolos?|unidades?|und|un)/);
+      // 3b. Extrair tamanho/medida padrão (kg, g, L, ml, m, un)
+      var mTam=s.match(/(\d+(?:[.,]\d+)?)\s*(quilos?|kg|gramas?|gr|g|mililitros?|ml|litros?|lt|l|metros?|m|rolos?|unidades?|und|un)/);
       if(mTam){
-        var numT=mTam[1].replace('.',',');
+        var numT=mTam[1].replace(".",",");
         var uRaw=mTam[2];
-        var uFmt=/^quilo|^kg/.test(uRaw)?'kg':/^grama|^gr|^g$/.test(uRaw)?'g':/^mililitro|^ml/.test(uRaw)?'ml':/^litro|^lt|^l$/.test(uRaw)?'L':/^metro|^m$/.test(uRaw)?'m':'un';
+        var uFmt=/^quilo|^kg/.test(uRaw)?"kg":/^grama|^gr|^g$/.test(uRaw)?"g":/^mililitro|^ml/.test(uRaw)?"ml":/^litro|^lt|^l$/.test(uRaw)?"L":/^metro|^m$/.test(uRaw)?"m":"un";
         tamDetectado=numT+" "+uFmt;
-        var reTam=new RegExp(mTam[1].replace(/[.,]/g,'[.,]')+'\s*'+mTam[2],'i');
-        resto=resto.replace(reTam,' ');
+        var reTam=new RegExp(mTam[1].replace(/[.,]/g,"[.,]")+"\s*"+mTam[2],"i");
+        resto=resto.replace(reTam," ");
       }
     }
 
-    // 2. Extrair preço explícito (ex: "R$ 27,90", "27 e 90", "27,90", "15 reais")
-    var mPreco=norm(resto).match(/(?:r\$\s*)?(\d+)\s*(?:reais\s*)?(?:e|,|\.)\s*(\d{1,2})(?:\s*centavos)?/);
+    // 4. Extrair preço explícito (ex: "R$ 27,90", "27 e 90", "27,90", "15 reais")
+    var mPreco=norm(resto).match(/(?:r\$\s*)?(\d+)\s*(?:reais\s*)?(?:e|,|\.)\s*(\d{1,2})(?:\s*centavos)?/);
     if(mPreco){
-      precoDetectado=Math.round((parseInt(mPreco[1],10)+parseInt(mPreco[2].padEnd(2,'0').slice(0,2),10)/100)*100)/100;
-      var reP=new RegExp('(?:r\$\s*)?'+mPreco[1]+'\s*(?:reais\s*)?(?:e|,|\.)\s*'+mPreco[2]+'(?:\s*centavos)?','i');
-      resto=resto.replace(reP,' ');
+      precoDetectado=Math.round((parseInt(mPreco[1],10)+parseInt(mPreco[2].padEnd(2,"0").slice(0,2),10)/100)*100)/100;
+      var reP=new RegExp("(?:r\$\s*)?"+mPreco[1]+"\s*(?:reais\s*)?(?:e|,|\.)\s*"+mPreco[2]+"(?:\s*centavos)?","i");
+      resto=resto.replace(reP," ");
     }else{
-      var mReais=norm(resto).match(/(?:r\$\s*|por\s+|custa\s+|valor\s+)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais|real)?/);
+      var mReais=norm(resto).match(/(?:r\$\s*|por\s+|custa\s+|valor\s+)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais|real)?/);
       if(mReais){
-        var cand=parseFloat(mReais[1].replace(',','.'));
+        var cand=parseFloat(mReais[1].replace(",","."));
         if(cand>0&&cand<10000){
           precoDetectado=Math.round(cand*100)/100;
-          var reR=new RegExp('(?:r\$\s*|por\s+|custa\s+|valor\s+)?'+mReais[1].replace(/[.,]/g,'[.,]')+'\s*(?:reais|real)?','i');
-          resto=resto.replace(reR,' ');
+          var reR=new RegExp("(?:r\$\s*|por\s+|custa\s+|valor\s+)?"+mReais[1].replace(/[.,]/g,"[.,]")+"\s*(?:reais|real)?","i");
+          resto=resto.replace(reR," ");
         }
       }
       if(!precoDetectado)precoDetectado=falaPreco(resto);
     }
 
-    // 3. Limpar conectivos soltos mantendo atributos importantes como "folha dupla", "concentrado"
+    // 5. Limpar conectivos soltos mantendo atributos importantes como "folha dupla", "concentrado"
     var nomeLimpo=resto
-      .replace(/(r\$|reais|real|centavos|por|custa|custando|de|do|da|o|a|um|uma|valor|preco|preço|com)/gi,' ')
-      .replace(/[,.;:!?-]+/g,' ')
-      .replace(/\s+/g,' ')
+      .replace(/\b(r\$|reais|real|centavos|por|custa|custando|de|do|da|o|a|um|uma|valor|preco|preço|com)\b/gi," ")
+      .replace(/[,.;:!?-]+/g," ")
+      .replace(/\s+/g," ")
       .trim();
     if(nomeLimpo){
       nomeLimpo=nomeLimpo.charAt(0).toUpperCase()+nomeLimpo.slice(1);
+    }
+
+    if(!ordemInvalida && precoDetectado && (!nomeLimpo || nomeLimpo.length<2)){
+      ordemInvalida=true;
+      motivoOrdem="Faltou falar o nome do produto antes do preço.";
     }
 
     return {
       bruto:textoBruto,
       nome:nomeLimpo,
       tam:tamDetectado,
-      preco:precoDetectado
+      preco:precoDetectado,
+      ordemInvalida:ordemInvalida,
+      motivoOrdem:motivoOrdem
     };
   }
 
@@ -967,38 +987,160 @@ input.plain{padding:0 14px}
 
   function campo(p,ph,al,v){var i=el('input','plain');i.type='text';i.placeholder=ph;i.setAttribute('aria-label',al);i.value=v||'';p.appendChild(i);return i}
 
-  // destino: 'carrinho' (compra direta sem comparar) ou 'comparacao' (abre/alimenta comparação)
+  // Fluxo guiado por etapas de voz: 1º Nome do produto -> 2º Preço -> 3º Tamanho
   function iniciarFluxoVoz(destino){
     op2=destino==='comparacao'?$('voz-comp-btn'):$('compra-direta-btn');
     modo='reg';pend=null;selR=[];
-    abrirSheet(destino==='comparacao'?'Adicionar opção na comparação':'Falar item para o carrinho');
+    abrirSheet(destino==='comparacao'?'Nova opção por voz':'Item por voz');
     var panel=document.querySelector('#sheet2 .panel');
     if(panel)panel.scrollTop=0;
-    var b=limpar2();
+
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){
-      regDados(null,'Este navegador ou modo de abertura não oferece reconhecimento de voz integrado. Preencha os campos abaixo normalmente.',{},false,destino);
+      regDados(null,'Este navegador não oferece reconhecimento de voz integrado. Preencha os campos abaixo normalmente.',{},false,destino);
       return;
     }
-    b.appendChild(el('p','conf-q','🎙️ Ouvindo… Fale agora'));
-    b.appendChild(el('p','hint',destino==='comparacao'?'Ex.: "Papel Neve 12 rolos 60 metros folha dupla, 24 e 90"':'Ex.: "Arroz Camil 5 quilos, 27 e 90"'));
-    b.appendChild(nota('ok','Microfone acionado','Se não aparecer o pedido de permissão do navegador, digite os dados logo abaixo.'));
-    ouvirFraseCompleta(function(parsed,err){
-      if(panel)panel.scrollTop=0;
-      if(err){
-        regDados(null,err,{},false,destino);
+
+    passoVozNome(destino,{});
+  }
+
+  function ouvirEtapaVoz(instrucao, exemplo, aoReceber, aoFalhar){
+    var b=limpar2();
+    var panel=document.querySelector('#sheet2 .panel');
+    if(panel)panel.scrollTop=0;
+
+    b.appendChild(el('p','conf-q','🎙️ '+instrucao));
+    if(exemplo)b.appendChild(el('p','hint',exemplo));
+    b.appendChild(nota('ok','Ouvindo agora','Fale pausadamente. Quando terminar, eu sigo para a próxima etapa.'));
+
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var r=new SR(),done=false;
+    r.lang='pt-BR';r.interimResults=false;r.continuous=false;r.maxAlternatives=2;
+
+    r.onresult=function(e){
+      done=true;
+      var txt=(e.results[0][0].transcript||'').trim();
+      if(!txt){
+        aoFalhar('Não ouvi nada. Tente falar mais perto do microfone.');
         return;
       }
-      var alerta=null;
-      if(!parsed.preco)alerta='Ouvi "'+parsed.bruto+'", mas não identifiquei o preço. Você pode repetir ou digitar o valor.';
-      else if(!parsed.nome)alerta='Ouvi o preço '+brl(parsed.preco)+', mas não peguei o nome do produto. Complete ou repita.';
-      regDados(null,alerta,{
-        n:parsed.nome,
-        p:parsed.preco?String(parsed.preco).replace('.',','):'',
-        t:parsed.tam,
-        bruto:parsed.bruto
-      },false,destino);
-    });
+      aoReceber(txt);
+    };
+
+    r.onerror=function(e){
+      done=true;
+      var msg=e.error==='not-allowed'||e.error==='service-not-allowed'
+        ?'Microfone bloqueado nas permissões. Você pode tentar de novo ou digitar.'
+        :'Não entendi bem o áudio. Tente falar novamente ou digite.';
+      aoFalhar(msg);
+    };
+
+    r.onend=function(){
+      if(!done)aoFalhar('Nenhum som captado. Tente falar novamente.');
+    };
+
+    try{r.start()}catch(e){aoFalhar('Não foi possível abrir o microfone agora. Tente de novo ou digite.')}
+  }
+
+  function limparNomeFalado(txt){
+    var limpo=txt
+      .replace(/\b(o|a|os|as|um|uma|produto|nome|do|da|de)\b/gi,' ')
+      .replace(/[,.;:!?-]+/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+    if(limpo)limpo=limpo.charAt(0).toUpperCase()+limpo.slice(1);
+    return limpo;
+  }
+
+  function extrairTamanhoFalado(txt){
+    var s=norm(txt);
+    var mRm=s.match(/(\d+)\s*(?:x|rolos?)\s*(?:de\s*|com\s*)?(\d+(?:[.,]\d+)?)\s*(metros?|m)/);
+    if(mRm)return mRm[1]+'x'+mRm[2].replace('.',',')+' m';
+    var mTam=s.match(/(\d+(?:[.,]\d+)?)\s*(quilos?|kg|gramas?|gr|g|mililitros?|ml|litros?|lt|l|metros?|m|rolos?|unidades?|und|un)/);
+    if(mTam){
+      var numT=mTam[1].replace('.',',');
+      var uRaw=mTam[2];
+      var uFmt=/^quilo|^kg/.test(uRaw)?'kg':/^grama|^gr|^g$/.test(uRaw)?'g':/^mililitro|^ml/.test(uRaw)?'ml':/^litro|^lt|^l$/.test(uRaw)?'L':/^metro|^m$/.test(uRaw)?'m':'un';
+      return numT+' '+uFmt;
+    }
+    return txt.trim();
+  }
+
+  function passoVozNome(destino, dados){
+    ouvirEtapaVoz(
+      '1/3 — Fale o nome do produto',
+      'Ex.: "Papel Neve folha dupla" ou "Arroz Camil"',
+      function(txt){
+        var nome=limparNomeFalado(txt);
+        if(!nome||nome.length<2){
+          repetirEtapa('Não peguei o nome do produto', 'Ouvi "'+txt+'". Repita o nome e a marca do produto.', function(){passoVozNome(destino,dados)}, destino, dados);
+          return;
+        }
+        dados.n=nome;
+        dados.brutoNome=txt;
+        passoVozPreco(destino, dados);
+      },
+      function(err){
+        repetirEtapa('Não consegui ouvir o nome', err, function(){passoVozNome(destino,dados)}, destino, dados);
+      }
+    );
+  }
+
+  function passoVozPreco(destino, dados){
+    ouvirEtapaVoz(
+      '2/3 — Fale o preço de "'+dados.n+'"',
+      'Ex.: "24 e 90", "27,90" ou "15 reais"',
+      function(txt){
+        var vals=ler(txt);
+        var pNum=vals.length?vals[0]:falaPreco(txt);
+        if(!pNum||pNum<=0){
+          repetirEtapa('Não identifiquei o preço', 'Ouvi "'+txt+'". Repita apenas o valor, como "24 e 90".', function(){passoVozPreco(destino,dados)}, destino, dados);
+          return;
+        }
+        dados.p=String(pNum).replace('.',',');
+        dados.brutoPreco=txt;
+        passoVozTamanho(destino, dados);
+      },
+      function(err){
+        repetirEtapa('Não consegui ouvir o preço', err, function(){passoVozPreco(destino,dados)}, destino, dados);
+      }
+    );
+  }
+
+  function passoVozTamanho(destino, dados){
+    ouvirEtapaVoz(
+      '3/3 — Fale o tamanho de "'+dados.n+'"',
+      'Ex.: "12 rolos de 60 metros", "5 kg", "1 litro" (ou diga "pular")',
+      function(txt){
+        var s=norm(txt);
+        if(/pular|sem tamanho|nenhum|nao tem|não tem/.test(s)){
+          dados.t='';
+        }else{
+          dados.t=extrairTamanhoFalado(txt);
+        }
+        dados.brutoTam=txt;
+        dados.bruto=[dados.brutoNome,dados.brutoPreco,dados.brutoTam].filter(Boolean).join(' · ');
+        regDados(null,null,dados,false,destino);
+      },
+      function(err){
+        repetirEtapa('Não consegui ouvir o tamanho', err+' Você pode repetir o tamanho ou pular esta etapa.', function(){passoVozTamanho(destino,dados)}, destino, dados, true);
+      }
+    );
+  }
+
+  function repetirEtapa(titulo, msg, fnRepetir, destino, dados, permitirPularTamanho){
+    var b=limpar2();
+    b.appendChild(nota('warn',titulo,msg));
+    b.appendChild(bt('primary','🎙️ Repetir esta etapa',fnRepetir));
+    if(permitirPularTamanho){
+      b.appendChild(bt('','Pular tamanho e continuar',function(){
+        dados.t='';
+        regDados(null,null,dados,false,destino);
+      }));
+    }
+    b.appendChild(bt('','Preencher / ajustar na tela',function(){
+      regDados(null,'Confira ou digite os campos abaixo.',dados,false,destino);
+    }));
   }
 
   // Tela de confirmação/edição

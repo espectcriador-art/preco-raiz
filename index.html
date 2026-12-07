@@ -236,7 +236,7 @@ input.plain{padding:0 14px}
           🗑️ Apagar tudo
         </button>
       </div>
-      <p class="hint" style="margin-top:10px;margin-bottom:0">🔒 Nada é enviado para nuvem: tudo fica salvo apenas neste aparelho.</p>
+      <p class="hint" style="margin-top:10px;margin-bottom:0">🔒 Sem nuvem: tudo fica salvo apenas neste aparelho.</p>
     </div>
 
     <div id="aviso" role="status" aria-live="polite" hidden></div>
@@ -439,8 +439,10 @@ input.plain{padding:0 14px}
     navigator.geolocation.getCurrentPosition(function(pos){
       det.disabled=false;$("detectar-txt").textContent="Usar GPS";
       var lat=pos.coords.latitude.toFixed(2),lon=pos.coords.longitude.toFixed(2);
-      busca.value="Local detectado ("+lat+", "+lon+")";atualizar();
-      mostrarAviso("ok","Localização lida uma vez","GPS encerrado logo após a leitura. Você pode editar o nome se quiser.");
+      busca.value="Local detectado ("+lat+", "+lon+")";
+      aviso.hidden=true;
+      atualizar();
+      mostrarAviso("ok","Localização lida uma vez","GPS encerrado logo após a leitura. Toque em Continuar ou edite o nome se quiser.");
     },function(err){
       det.disabled=false;$("detectar-txt").textContent="Usar GPS";
       var msg=err&&err.code===1?"A permissão foi negada.":err&&err.code===3?"A leitura demorou demais.":"Não foi possível obter o local.";
@@ -486,22 +488,53 @@ input.plain{padding:0 14px}
     this.textContent=b.hidden?"🏷️ Marcar rótulo":"− Ocultar rótulo";
   };
 
-  function rota(){
-    var h=location.hash.replace("#","");
-    var lista=h==="lista"&&mercadoAtual;
-    $("tela-mercado").hidden=!!lista;$("tela-lista").hidden=!lista;
-    if(lista){$("mercado-nome").textContent=mercadoAtual;atualizarModoCorredor();renderItens()}
+  var telaListaAtiva=false;
+
+  function mostrarTelaLista(){
+    if(!mercadoAtual)return;
+    telaListaAtiva=true;
+    $("tela-mercado").hidden=true;
+    $("tela-lista").hidden=false;
+    $("mercado-nome").textContent=mercadoAtual;
+    atualizarModoCorredor();
+    renderItens();
     window.scrollTo(0,0);
   }
-  cont.onclick=function(){
-    var n=busca.value.trim();if(n.length<2)return;
+
+  function mostrarTelaMercado(){
+    telaListaAtiva=false;
+    $("tela-mercado").hidden=false;
+    $("tela-lista").hidden=true;
+    window.scrollTo(0,0);
+  }
+
+  function rota(){
+    var h=location.hash.replace("#","");
+    if(h==="lista"&&mercadoAtual){
+      mostrarTelaLista();
+    }else if(!telaListaAtiva||h==="mercado"){
+      mostrarTelaMercado();
+    }
+  }
+
+  cont.disabled=false;
+  cont.onclick=function(ev){
+    if(ev&&ev.preventDefault)ev.preventDefault();
+    var n=(busca.value||"").trim();
+    if(n.length<2){
+      mostrarAviso("warn","Informe o mercado","Digite pelo menos 2 letras ou toque em Usar GPS / Mercados antes de continuar.");
+      return;
+    }
     mercadoAtual=n;
-    recentes=[n].concat(recentes.filter(function(r){return norm(r)!==norm(n)})).slice(0,4);salvar();
-    compAberta=false;comp=[];
+    recentes=[n].concat(recentes.filter(function(r){return norm(r)!==norm(n)})).slice(0,4);
+    salvar();
+    compAberta=false;
+    comp=[];
     mudarAba("comp");
-    location.hash="lista";
+    try{history.replaceState(null,"","#lista")}catch(e){try{location.hash="lista"}catch(e2){}}
+    mostrarTelaLista();
   };
-  $("trocar").onclick=function(){location.hash="mercado"};
+  $("trocar").onclick=function(){try{history.replaceState(null,"","#mercado")}catch(e){}mostrarTelaMercado()};
   window.addEventListener("hashchange",rota);
 
   // Catálogo leve aprendido + base inicial
@@ -1601,7 +1634,7 @@ input.plain{padding:0 14px}
     var b=limpar2();
     var box=el('div','danger-box');
     box.appendChild(el('strong',null,'🗑️ Limpar todos os testes e históricos'));
-    box.appendChild(el('small',null,'Este app não usa nuvem: os dados ficam apenas neste aparelho. Ao confirmar, serão apagados mercados recentes, histórico de compras, preços salvos, itens aprendidos e perfil alimentar.'));
+    box.appendChild(el('small',null,'Observação: não estamos salvando na nuvem — tudo fica apenas neste aparelho. Ao confirmar, serão apagados mercados recentes, histórico de compras, preços salvos, itens aprendidos e perfil alimentar.'));
     b.appendChild(box);
     b.appendChild(bt('danger-btn solid','Confirmar e apagar tudo agora',function(){
       var chaves=['pr:recentes','pr:historico','pr:compras','pr:catalogo','pr:perfil','pr:ia_quota'];
@@ -1623,7 +1656,7 @@ input.plain{padding:0 14px}
       renderPerfil();
       atualizar();
       fecharSheet2();
-      location.hash='mercado';
+      try{history.replaceState(null,"","#mercado")}catch(e){}mostrarTelaMercado();
       mostrarAviso('ok','Tudo apagado com sucesso','Dados locais limpos. Nenhum dado foi salvo na nuvem.');
     }));
   }

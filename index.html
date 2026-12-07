@@ -232,11 +232,7 @@ input.plain{padding:0 14px}
         <button type="button" class="pill-btn" id="abrir-historico">
           🧾 Histórico
         </button>
-        <button type="button" class="pill-btn danger-btn" id="abrir-reset" title="Apaga todos os dados de teste salvos no aparelho">
-          🗑️ Apagar tudo
-        </button>
       </div>
-      <p class="hint" style="margin-top:10px;margin-bottom:0">🔒 Sem nuvem: tudo fica salvo apenas neste aparelho.</p>
     </div>
 
     <div id="aviso" role="status" aria-live="polite" hidden></div>
@@ -289,6 +285,7 @@ input.plain{padding:0 14px}
       </div>
 
       <div class="list" id="comp" hidden></div>
+      <div class="list" id="comps-salvas-box"></div>
     </div>
 
     <!-- Aba B: Lista de compras e sugestões sob demanda -->
@@ -467,6 +464,7 @@ input.plain{padding:0 14px}
     $("card-corredor-base").hidden=compAberta;
     $("card-comp-ativa").hidden=!compAberta;
     $("comp").hidden=!compAberta||!comp.length;
+    renderCompsSalvas();
   }
 
   $("abrir-comp-btn").onclick=function(){
@@ -889,6 +887,23 @@ input.plain{padding:0 14px}
       card.appendChild(ac);
       b.appendChild(card);
     });
+
+    var secOculta=el('div',{style:'margin-top:16px'});
+    secOculta.style.marginTop='16px';
+    var revelarReset=el('button','ghost-link','Opções avançadas do sistema');
+    revelarReset.type='button';
+    var areaReset=el('div');
+    areaReset.hidden=true;
+    areaReset.style.marginTop='8px';
+    areaReset.appendChild(bt('danger-btn','Apagar tudo do sistema',function(){
+      abrirResetTudo();
+    }));
+    revelarReset.onclick=function(){
+      areaReset.hidden=!areaReset.hidden;
+    };
+    secOculta.appendChild(revelarReset);
+    secOculta.appendChild(areaReset);
+    b.appendChild(secOculta);
   }
   $('abrir-historico').onclick=abrirHistoricoCompras;
 
@@ -910,6 +925,57 @@ input.plain{padding:0 14px}
 
   // Parser inteligente de voz (Produto + Marca + Tamanho/Metragem + Rolos + Qualidade + Preço)
   var stream=null,pend=null,comp=[],selR=[];
+  var compsSalvas=[];
+  try{compsSalvas=JSON.parse(localStorage.getItem('pr:comparacoes_salvas')||'[]')||[]}catch(e){compsSalvas=[]}
+  function salvarCompsNoStorage(){
+    try{localStorage.setItem('pr:comparacoes_salvas',JSON.stringify(compsSalvas.slice(0,20)))}catch(e){}
+  }
+  function registrarComparacaoSalva(entrada){
+    if(!entrada||!entrada.nome)return;
+    var chaveComp=norm(mercadoAtual||'geral')+'|'+norm(entrada.nome);
+    var idx=-1;
+    for(var i=0;i<compsSalvas.length;i++){
+      if((compsSalvas[i].chave||'')===chaveComp){idx=i;break;}
+    }
+    if(idx>-1){
+      var bloco=compsSalvas[idx];
+      bloco.atualizadoEm=new Date().toLocaleDateString('pt-BR');
+      var existeItem=-1;
+      for(var j=0;j<bloco.itens.length;j++){
+        if(norm(bloco.itens[j].nome)===norm(entrada.nome)){existeItem=j;break;}
+      }
+      if(existeItem>-1)bloco.itens[existeItem]=entrada;
+      else bloco.itens.push(entrada);
+      compsSalvas[idx]=bloco;
+    }else{
+      var baseNome=entrada.nome.split(' ')[0]||'Comparação';
+      compsSalvas.unshift({
+        id:Date.now()+'-'+Math.random().toString(36).slice(2,6),
+        chave:chaveComp,
+        titulo:'Comparação: '+baseNome,
+        mercado:mercadoAtual||'Mercado',
+        atualizadoEm:new Date().toLocaleDateString('pt-BR'),
+        itens:[entrada]
+      });
+    }
+    salvarCompsNoStorage();
+  }
+  function removerItemDeCompSalva(blocoId, itemIdx){
+    for(var i=0;i<compsSalvas.length;i++){
+      if(compsSalvas[i].id===blocoId){
+        compsSalvas[i].itens.splice(itemIdx,1);
+        if(!compsSalvas[i].itens.length){
+          compsSalvas.splice(i,1);
+        }
+        salvarCompsNoStorage();
+        break;
+      }
+    }
+  }
+  function removerBlocoCompSalva(blocoId){
+    compsSalvas=compsSalvas.filter(function(b){return b.id!==blocoId});
+    salvarCompsNoStorage();
+  }
   var UN={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,catorze:14,quatorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100};
 
   function falaPreco(t){
@@ -1444,7 +1510,7 @@ input.plain{padding:0 14px}
     var precoUnitBruto=t?Math.round(v/t.q*1000)/1000:null;
     var precoUnitAjustado=precoUnitBruto?Math.round((precoUnitBruto/mult)*1000)/1000:Math.round((v/mult)*100)/100;
     comp=comp.filter(function(e){return norm(e.nome)!==norm(it.nome)});
-    comp.push({
+    var itemComp={
       nome:it.nome,
       preco:v,
       foto:null,
@@ -1454,7 +1520,9 @@ input.plain{padding:0 14px}
       unAjust:precoUnitAjustado,
       mult:mult,
       iaTexto:pend.iaTexto||""
-    });
+    };
+    comp.push(itemComp);
+    registrarComparacaoSalva(itemComp);
   }
 
   function levar(e){
@@ -1465,6 +1533,56 @@ input.plain{padding:0 14px}
     compAberta=false;comp=[];
     atualizarModoCorredor();
     renderItens();
+  }
+
+  function renderCompsSalvas(){
+    var box=$('comps-salvas-box');
+    if(!box)return;
+    box.innerHTML='';
+    box.hidden=compAberta||!compsSalvas.length;
+    if(box.hidden)return;
+
+    box.appendChild(el('p','sec-title','Comparações salvas ('+compsSalvas.length+')'));
+    compsSalvas.forEach(function(bloco){
+      var card=el('div','card item');
+      var top=el('div','row');
+      var info=el('div');
+      info.appendChild(el('strong',null,bloco.titulo||'Comparação salva'));
+      info.appendChild(el('small',null,(bloco.mercado||'Mercado')+' · '+bloco.atualizadoEm));
+      top.appendChild(info);
+
+      var delBloco=el('button','chip danger-btn','Apagar bloco');
+      delBloco.type='button';
+      delBloco.onclick=function(){
+        removerBlocoCompSalva(bloco.id);
+        renderCompsSalvas();
+      };
+      top.appendChild(delBloco);
+      card.appendChild(top);
+
+      (bloco.itens||[]).forEach(function(it,idx){
+        var linha=el('div','row');
+        var nomeItem=el('span',null,it.nome+' — '+brl(it.preco));
+        var delItem=el('button','chip','Apagar item');
+        delItem.type='button';
+        delItem.onclick=function(){
+          removerItemDeCompSalva(bloco.id,idx);
+          renderCompsSalvas();
+        };
+        linha.appendChild(nomeItem);
+        linha.appendChild(delItem);
+        card.appendChild(linha);
+      });
+
+      var reabrir=bt('','Carregar bloco para comparar',function(){
+        comp=bloco.itens.slice();
+        compAberta=true;
+        atualizarModoCorredor();
+        renderComp();
+      });
+      card.appendChild(reabrir);
+      box.appendChild(card);
+    });
   }
 
   function renderComp(){
@@ -1483,7 +1601,22 @@ input.plain{padding:0 14px}
     var a=comp.filter(function(e){return !U||e.u===U}).sort(function(x,y){return val(x)-val(y)}),fora=comp.filter(function(e){return U&&e.u!==U});
     var best=a.filter(function(e){return !avaliar(e).saude.length})[0];
 
-    box.appendChild(el('p','sec-title','Opções na comparação ('+comp.length+')'));
+    var headRow=el('div','comp-head');
+    headRow.appendChild(el('p','sec-title','Opções na comparação ('+comp.length+')'));
+    var delBlocoBtn=el('button','pill-btn danger-btn','🗑️ Apagar bloco');
+    delBlocoBtn.type='button';
+    delBlocoBtn.onclick=function(){
+      var nomesAtuais=comp.map(function(x){return norm(x.nome)});
+      compsSalvas=compsSalvas.filter(function(bl){
+        return !bl.itens.some(function(it){return nomesAtuais.indexOf(norm(it.nome))>-1});
+      });
+      salvarCompsNoStorage();
+      comp=[];
+      compAberta=false;
+      atualizarModoCorredor();
+    };
+    headRow.appendChild(delBlocoBtn);
+    box.appendChild(headRow);
     if(best){
       var o=a.filter(function(e){return e!==best})[0];
       var banner=el('div','win-banner');
@@ -1641,7 +1774,7 @@ input.plain{padding:0 14px}
     var b=limpar2();
     var box=el('div','danger-box');
     box.appendChild(el('strong',null,'🗑️ Limpar todos os testes e históricos'));
-    box.appendChild(el('small',null,'Observação: não estamos salvando na nuvem — tudo fica apenas neste aparelho. Ao confirmar, serão apagados mercados recentes, histórico de compras, preços salvos, itens aprendidos e perfil alimentar.'));
+    box.appendChild(el('small',null,'Isso vai apagar tudo do sistema. Deseja confirmar?'));
     b.appendChild(box);
     b.appendChild(bt('danger-btn solid','Confirmar e apagar tudo agora',function(){
       var chaves=['pr:recentes','pr:historico','pr:compras','pr:catalogo','pr:perfil','pr:ia_quota'];
@@ -1664,12 +1797,12 @@ input.plain{padding:0 14px}
       atualizar();
       fecharSheet2();
       try{history.replaceState(null,"","#mercado")}catch(e){}mostrarTelaMercado();
-      mostrarAviso('ok','Tudo apagado com sucesso','Dados locais limpos. Nenhum dado foi salvo na nuvem.');
+      mostrarAviso('ok','Tudo apagado do sistema','Pronto.');
     }));
   }
   $('abrir-reset').onclick=abrirResetTudo;
 
-  atualizar();rota();
+  atualizar();renderCompsSalvas();rota();
 })();
 </script>
 </body>

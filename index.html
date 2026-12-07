@@ -417,7 +417,8 @@ input.plain{padding:0 14px}
 
   function atualizar(){
     var v=busca.value.trim();
-    cont.disabled=v.length<2;limpar.hidden=!v;
+    cont.disabled=v.length<2;
+    limpar.hidden=!v;
     renderLista();renderRecentes();
   }
 
@@ -517,7 +518,10 @@ input.plain{padding:0 14px}
     }
   }
 
-  cont.disabled=false;
+  function podeAvancarMercado(){
+    return (busca.value||"").trim().length>=2;
+  }
+
   cont.onclick=function(ev){
     if(ev&&ev.preventDefault)ev.preventDefault();
     var n=(busca.value||"").trim();
@@ -525,6 +529,9 @@ input.plain{padding:0 14px}
       mostrarAviso("warn","Informe o mercado","Digite pelo menos 2 letras ou toque em Usar GPS / Mercados antes de continuar.");
       return;
     }
+    // Fecha qualquer gaveta aberta caso alguma esteja sobreposta
+    if(!$("sheet2").hidden){$("sheet2").hidden=true;modo=null;}
+    if(!$("sheet").hidden){$("sheet").hidden=true;}
     mercadoAtual=n;
     recentes=[n].concat(recentes.filter(function(r){return norm(r)!==norm(n)})).slice(0,4);
     salvar();

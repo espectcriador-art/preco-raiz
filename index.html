@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="4.52">
+<meta name="app-version" content="4.53">
 <meta name="theme-color" content="#1E6B38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1217,6 +1217,9 @@ function mostrarTexto(texto,titulo){
       });
       body.appendChild(l);
     });
+    var li=el('button','ghost-link','✨ Leitura de foto com IA'+(iaConfigurada()?' · ativa':''));li.type='button';li.style.marginTop='14px';
+    li.onclick=function(){fecharPerfil();op2=li;abrirConfigIA()};
+    body.appendChild(li);
   }
   function fecharPerfil(){$('sheet').hidden=true;if(opener)opener.focus()}
   document.querySelectorAll('.brand').forEach(function(h){
@@ -1483,6 +1486,92 @@ function mostrarTexto(texto,titulo){
     return q;
   }
 
+  // ===== Leitura de foto com IA (Gemini). A chave é do próprio usuário e fica só no aparelho =====
+  var IA_CHAVE_KEY='pr:ia_chave',IA_MODELO_KEY='pr:ia_modelo',IA_API='https://generativelanguage.googleapis.com/v1beta/';
+  var PROMPT_PRODUTO='Você lê fotos de produtos de supermercado no Brasil. Responda SOMENTE um JSON: {"nome":string|null,"marca":string|null,"preco":number|null,"tamanho":string|null}. nome = nome comum do produto, sem a marca (ex.: Arroz, Leite integral). preco = valor em reais que aparece em etiqueta de preço, apenas se estiver legível, com ponto decimal. tamanho = peso ou volume da embalagem (ex.: 5 kg, 1 L). Use null quando não conseguir ler. Não invente nada.';
+  var PROMPT_TABELA='Você lê tabelas nutricionais de rótulos brasileiros. Responda SOMENTE um JSON: {"porcao":string|null,"kcal":number|null,"acucar_g":number|null,"sodio_mg":number|null}. Use os valores da coluna POR PORÇÃO (não da coluna de 100 g). kcal = valor energético em kcal. acucar_g = açúcares totais em gramas. sodio_mg = sódio em miligramas. Use null quando não conseguir ler. Não invente nada.';
+  function iaChave(){try{return localStorage.getItem(IA_CHAVE_KEY)||''}catch(e){return ''}}
+  function iaConfigurada(){return iaChave().length>=20}
+  function iaModeloSalvo(){try{return localStorage.getItem(IA_MODELO_KEY)||''}catch(e){return ''}}
+  function iaEscolherModelo(chave){
+    var salvo=iaModeloSalvo();if(salvo)return Promise.resolve(salvo);
+    return fetch(IA_API+'models?pageSize=200',{headers:{'x-goog-api-key':chave}}).then(function(r){
+      if(!r.ok)throw{cod:'http',status:r.status};return r.json();
+    }).then(function(j){
+      var nomes=(j.models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0})
+        .map(function(m){return m.name.replace('models/','')})
+        .filter(function(n){return /gemini-[\d.]+-flash/.test(n)&&!/(lite|image|tts|live|audio|thinking|embedding|robotics|computer|8b)/.test(n)});
+      var estaveis=nomes.filter(function(n){return !/(preview|exp)/.test(n)});
+      var lista=estaveis.length?estaveis:nomes;
+      lista.sort(function(a,b){return parseFloat(b.match(/gemini-([\d.]+)-flash/)[1])-parseFloat(a.match(/gemini-([\d.]+)-flash/)[1])});
+      if(!lista.length)throw{cod:'sem_modelo'};
+      try{localStorage.setItem(IA_MODELO_KEY,lista[0])}catch(e){}
+      return lista[0];
+    });
+  }
+  function iaChamar(foto,prompt){
+    var chave=iaChave();if(!chave)return Promise.reject({cod:'sem_chave'});
+    var m=/^data:(image\/[a-z]+);base64,(.+)$/.exec(foto||'');if(!m)return Promise.reject({cod:'foto'});
+    return iaEscolherModelo(chave).then(function(modelo){
+      return fetch(IA_API+'models/'+modelo+':generateContent',{method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':chave},
+        body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:m[1],data:m[2]}},{text:prompt}]}],generationConfig:{temperature:0,responseMimeType:'application/json'}})});
+    }).then(function(r){
+      if(!r.ok){if(r.status===404){try{localStorage.removeItem(IA_MODELO_KEY)}catch(e){}}throw{cod:'http',status:r.status}}
+      return r.json();
+    }).then(function(j){
+      var ps=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts;
+      var t=(ps||[]).map(function(x){return x.text||''}).join('').replace(/```json|```/g,'').trim();
+      try{var o=JSON.parse(t);if(o&&typeof o==='object')return o}catch(e){}
+      throw{cod:'leitura'};
+    });
+  }
+  function iaMsgErro(e){
+    var c=e&&e.cod,st=e&&e.status;
+    if(c==='sem_chave')return 'Ative a leitura de foto no seu Perfil.';
+    if(c==='http'&&(st===400||st===401||st===403))return 'O Google não aceitou a chave. Confira em Perfil > Leitura de foto com IA.';
+    if(c==='http'&&st===429)return 'O limite gratuito do Google acabou por agora. Tente mais tarde.';
+    if(c==='http'&&st===404)return 'O modelo de IA mudou. Tente de novo.';
+    if(c==='leitura'||c==='foto'||c==='sem_modelo')return 'Não consegui entender a foto. Tente de perto e com boa luz.';
+    return 'Não consegui falar com o Google. Verifique a internet.';
+  }
+  function iaNum(v){var n=typeof v==='number'?v:parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(n)&&n>=0?n:null}
+  function iaFmtBR(n){return (Math.round(n*100)/100).toFixed(2).replace('.',',')}
+  // link discreto "ler foto": só aparece quando há foto; sem chave, leva à configuração
+  function iaLinkFoto(b,txt,acao,voltar){
+    var l=el('button','ghost-link',iaConfigurada()?txt:txt+' (ativar)');l.type='button';
+    l.onclick=function(){
+      if(!iaConfigurada()){abrirConfigIA(voltar);return}
+      if(getQuotaIA().usados>=IA_LIMITE_DIARIO){avisar('Limite diário de IA atingido hoje.');return}
+      l.disabled=true;l.textContent='Lendo a foto…';
+      acao(function(){l.disabled=false;l.textContent=txt});
+    };
+    b.appendChild(l);return l;
+  }
+  function abrirConfigIA(voltar){
+    var tit=$('sheet2-t').textContent;
+    abrirSheet('Leitura de foto com IA');var b=limpar2();
+    function sair(){if(voltar){abrirSheet(tit);voltar()}else fecharSheet2()}
+    b.appendChild(el('p','conf-q','Para o app ler nome, preço e tabela nutricional das suas fotos, use uma chave gratuita do Google.'));
+    b.appendChild(el('p','hint','1. Toque no link, entre com sua conta Google e crie a chave. 2. Copie e cole aqui embaixo.'));
+    var a=el('a','ghost-link','Criar chave grátis (Google AI Studio)');a.href='https://aistudio.google.com/apikey';a.target='_blank';a.rel='noopener';b.appendChild(a);
+    var inp=campo(b,'Cole a chave aqui','Chave do Google AI',iaChave());inp.type='password';inp.autocomplete='off';inp.spellcheck=false;
+    var st=el('div','quota-pill',iaConfigurada()?'✓ Chave salva neste aparelho':'Sem chave ainda');b.appendChild(st);
+    b.appendChild(bt('primary','Salvar e testar',function(){
+      var k=inp.value.trim();
+      if(k.length<20){st.textContent='Cole a chave inteira.';return}
+      try{localStorage.setItem(IA_CHAVE_KEY,k);localStorage.removeItem(IA_MODELO_KEY)}catch(e){}
+      st.textContent='Testando…';
+      iaEscolherModelo(k).then(function(){st.textContent='✓ Pronto! Leitura de foto ativada';setTimeout(sair,900)})
+        .catch(function(e){st.textContent=iaMsgErro(e)});
+    }));
+    if(iaConfigurada())b.appendChild(bt('','Remover chave deste aparelho',function(){
+      try{localStorage.removeItem(IA_CHAVE_KEY);localStorage.removeItem(IA_MODELO_KEY)}catch(e){}
+      st.textContent='Chave removida';inp.value='';
+    }));
+    b.appendChild(el('p','hint','A chave fica só neste aparelho. A foto é enviada ao Google apenas quando você toca em ler. Veja os termos do plano gratuito no Google AI Studio.'));
+  }
+
   // Voz, comparação e câmera
   var stream=null,pend=null,comp=[],selR=[];
   var compsSalvas=[];
@@ -1556,19 +1645,19 @@ function mostrarTexto(texto,titulo){
   }
 
   function pararCam(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
-  function miniatura(src,cb){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.onerror=function(){cb(null)};im.src=src}
+  function miniatura(src,cb,max){max=max||480;var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.onerror=function(){cb(null)};im.src=src}
 
   function camera(titulo,destino,cb){
     var b=limpar2(),vid=el('video','cam');b.appendChild(el('p','conf-q',titulo));
     vid.setAttribute('playsinline','');vid.muted=true;b.appendChild(vid);
     function alt(){
       pararCam();b.innerHTML='';b.appendChild(nota('warn','Câmera indisponível','Use a câmera do aparelho ou siga sem foto.'));
-      b.appendChild(bt('primary','Usar câmera do aparelho',function(){var i=el('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var u=URL.createObjectURL(f);miniatura(u,function(d){URL.revokeObjectURL(u);cb(d)})};i.click()}));
+      b.appendChild(bt('primary','Usar câmera do aparelho',function(){var i=el('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var u=URL.createObjectURL(f);miniatura(u,function(d){URL.revokeObjectURL(u);cb(d)},1280)};i.click()}));
       b.appendChild(bt('','Seguir sem foto',function(){cb(null)}));
     }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alt();return}
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){stream=s;vid.srcObject=s;vid.play()}).catch(alt);
-    b.appendChild(bt('primary','Tirar foto para análise',function(){if(!vid.videoWidth)return;var c=document.createElement('canvas'),s=Math.min(1,480/Math.max(vid.videoWidth,vid.videoHeight));c.width=Math.round(vid.videoWidth*s);c.height=Math.round(vid.videoHeight*s);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',.7);pararCam();cb(d)}));
+    b.appendChild(bt('primary','Tirar foto para análise',function(){if(!vid.videoWidth)return;var c=document.createElement('canvas'),s=Math.min(1,1280/Math.max(vid.videoWidth,vid.videoHeight));c.width=Math.round(vid.videoWidth*s);c.height=Math.round(vid.videoHeight*s);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',.8);pararCam();cb(d)}));
     b.appendChild(bt('','Cancelar',function(){pararCam();fecharSheet2()}));
   }
 
@@ -1722,6 +1811,22 @@ function mostrarTexto(texto,titulo){
         salvarCatalogo(nomeAtual,tgs,resumo);
         regDados(foto,null,{n:ni.value,p:pi.value,t:ti.value,iaTexto:resumo},true,destino);
       }));
+      if(foto){
+        iaLinkFoto(b,'📷 Ler nome e preço da foto',function(fim){
+          iaChamar(foto,PROMPT_PRODUTO).then(function(r){
+            consumirQuotaIA();
+            $('sheet2-t').textContent=$('sheet2-t').textContent.replace(/\(\d+\/\d+ hoje\)/,'('+Math.max(0,IA_LIMITE_DIARIO-getQuotaIA().usados)+'/'+IA_LIMITE_DIARIO+' hoje)');
+            var n=ni.value.trim()||String(r.nome||'').trim();
+            var pr=iaNum(r.preco);
+            var pv=pi.value.trim()||(pr!=null&&pr>0?iaFmtBR(pr):'');
+            var tv=(ti.value||'').trim()||String(r.tamanho||'').trim();
+            var achou=!!(n||pv||tv);
+            regDados(foto,achou?'Confira o que a IA leu da foto antes de salvar.':'Não consegui ler a foto. Preencha à mão ou tente de perto, com boa luz.',{n:n,p:pv,t:tv,iaTexto:iaTexto},true,destino);
+          }).catch(function(e){
+            regDados(foto,iaMsgErro(e),{n:ni.value,p:pi.value,t:ti.value,iaTexto:iaTexto},true,destino);
+          });
+        },function(){regDados(foto,null,{n:ni.value,p:pi.value,t:ti.value,iaTexto:iaTexto},true,destino)});
+      }
     }
 
     var pickBar=el('div','tag-pick-bar');
@@ -1939,6 +2044,19 @@ function mostrarTexto(texto,titulo){
       var iK=campo(b,'Calorias por porção (kcal)','Calorias','');
       var iA=campo(b,'Açúcares (g)','Açúcares','');
       var iS=campo(b,'Sódio (mg)','Sódio','');
+      if(foto){
+        iaLinkFoto(b,'✨ Ler a tabela da foto',function(fim){
+          iaChamar(foto,PROMPT_TABELA).then(function(r){
+            consumirQuotaIA();
+            var k=iaNum(r.kcal),a=iaNum(r.acucar_g),so=iaNum(r.sodio_mg);
+            if(k!=null)iK.value=String(Math.round(k));
+            if(a!=null)iA.value=String(a).replace('.',',');
+            if(so!=null)iS.value=String(Math.round(so));
+            avisar((k!=null||a!=null||so!=null)?'Confira os valores lidos antes de registrar.':'Não consegui ler a tabela. Tente de perto e com boa luz.');
+            fim();
+          }).catch(function(e){avisar(iaMsgErro(e));fim()});
+        },function(){$('abrir-dieta-tabela-btn').click()});
+      }
       b.appendChild(bt('primary','Registrar nutrientes',function(){
         salvarNutrientesCompra(parseFloat(iS.value)||0,parseFloat(iA.value)||0);
         if(parseFloat(iK.value)>0)salvarKcalCompra(kcalAcumuladasCompra+parseFloat(iK.value));

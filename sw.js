@@ -1,6 +1,6 @@
 /* Preço Raiz – service worker
  * Troque VERSAO a cada release para o celular baixar a versão nova. */
-const VERSAO = 'preco-raiz-v4.52.1';
+const VERSAO = 'preco-raiz-v4.53.0';
 const BASE = [
   './',
   './index.html',
@@ -28,6 +28,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.hostname === 'generativelanguage.googleapis.com') return; // IA: nunca cachear
 
   // Páginas: rede primeiro (pega versão nova), cache se estiver sem internet
   if (req.mode === 'navigate') {

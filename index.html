@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-version" content="4.52">
 <meta name="theme-color" content="#1E6B38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Preço Raiz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Preço Raiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
@@ -231,6 +235,86 @@ input.plain{padding:0 14px}
 .stat-box{background:var(--sand);border-radius:12px;padding:10px 12px}
 .stat-box small{display:block;color:var(--muted);font-size:12px}
 .stat-box strong{font-size:18px;color:var(--ink)}
+
+.tabs{grid-template-columns:1fr 1fr 1fr}
+.tab-btn{font-size:13px;padding:0 6px}
+.rec-grid{display:flex;flex-direction:column;gap:12px}
+.rec-card{background:var(--surface);border:1px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.rec-hero{position:relative;height:148px;display:flex;align-items:flex-end;padding:12px 14px;color:#fff;background-size:cover;background-position:center}
+.rec-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,25,18,.82),rgba(14,25,18,.15))}
+.rec-hero-inner{position:relative;z-index:1;width:100%}
+.rec-hero h3{margin:0;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:18px;line-height:1.15;color:#fff}
+.rec-author-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:rgba(255,255,255,.92);margin-top:4px}
+.rec-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.rec-summary{margin:0;font-size:13px;color:var(--text)}
+.rec-ing-box{background:var(--sand);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.rec-ing-list{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.rec-ing-list li{margin-bottom:3px}
+.rec-steps{margin:0;padding-left:18px;font-size:13px;color:var(--text)}
+.rec-steps li{margin-bottom:4px}
+.rec-textarea{width:100%;min-height:110px;padding:12px;border-radius:14px;border:1.5px solid var(--edge);background:var(--surface);color:var(--text);font:inherit;font-size:14px;resize:vertical}
+.rec-textarea:focus{outline:3px solid var(--mint);border-color:var(--primary)}
+.rec-filter-bar{display:flex;gap:6px;flex-wrap:wrap}
+
+
+.rec-top-fab{position:sticky;bottom:76px;align-self:flex-end;z-index:8;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font:700 13px Figtree,sans-serif;box-shadow:var(--shadow);cursor:pointer}
+.rec-top-fab:active{background:var(--primary);color:var(--on-primary)}
+.rec-count-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--sand);border:1px solid var(--edge);padding:4px 10px;border-radius:999px;margin-top:8px}
+
+
+.rec-social-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--edge)}
+.rec-social-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rec-act-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--edge);background:var(--sand);color:var(--ink);font:600 12px Figtree,sans-serif;cursor:pointer}
+.rec-act-btn[aria-pressed="true"]{background:var(--mint);border-color:var(--primary);color:var(--primary)}
+.rec-comments-box{background:var(--bg);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.rec-comment-item{font-size:12px;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:7px 10px}
+.rec-comment-item b{color:var(--ink)}
+.rec-comment-form{display:flex;gap:6px}
+.rec-comment-form input{flex:1;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--edge);background:var(--surface);color:var(--text);font:inherit;font-size:13px}
+.rec-comment-form button{min-height:38px;padding:0 12px;border-radius:12px;border:0;background:var(--primary);color:var(--on-primary);font:600 12px Figtree,sans-serif;cursor:pointer}
+
+
+.rec-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--logo-bg);color:#fff;display:inline-grid;place-items:center;font:700 13px Figtree,sans-serif;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.rec-avatar.lg{width:76px;height:76px;font-size:26px;border:3px solid var(--primary)}
+.rec-avatar-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.crown-badge{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#F6D365,#D4AF37);color:#2D1E00;font:700 11px Figtree,sans-serif;padding:2px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.prof-header-card{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.prof-stats-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.prof-stat{background:var(--sand);border:1px solid var(--edge);border-radius:12px;padding:6px 14px;min-width:86px}
+.prof-stat strong{display:block;font-size:16px;color:var(--ink)}
+.prof-stat small{font-size:11px;color:var(--muted)}
+.my-social-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:rgba(239,233,217,.45);border:1px solid rgba(227,220,200,.75);border-radius:18px;margin-top:10px}
+.my-social-bar .rec-avatar{width:64px;height:64px;font-size:22px;border:2px solid rgba(255,255,255,.7);box-shadow:none}
+.my-social-bar .pill-btn{background:rgba(255,255,255,.55);border-color:rgba(227,220,200,.8);opacity:.88}
+.rec-act-btn,.pill-btn,.chip{opacity:.9}
+.rec-act-btn{background:rgba(239,233,217,.58);border-color:rgba(227,220,200,.8)}
+.crown-badge{background:rgba(246,211,101,.65);color:#2D1E00;box-shadow:none;backdrop-filter:blur(2px)}
+.rec-filter-box{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+
+
+.tt-profile-top{display:flex;align-items:center;gap:14px;width:100%}
+.tt-profile-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tt-name-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tt-name-line strong{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:18px;color:var(--ink)}
+.tt-stats-inline{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
+.tt-stat-item{display:inline-flex;align-items:baseline;gap:4px;font-size:13px;color:var(--muted)}
+.tt-stat-item b{font-size:15px;color:var(--ink)}
+.tt-feed-list{display:flex;flex-direction:column;gap:12px}
+.tt-mini-card{background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.tt-mini-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tt-mini-top strong{font-size:15px;color:var(--ink)}
+.tt-mini-top small{font-size:12px;color:var(--muted)}
+.tt-creator-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--sand);border:1px solid var(--edge);border-radius:16px}
+
+
+/* avisos (substituem alert()) */
+.pr-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translate(-50%,20px);max-width:min(92vw,420px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font:500 14px/1.35 Figtree,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999}
+.pr-toast.on{opacity:1;transform:translate(-50%,0)}
+.pr-txt-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9998;padding:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+.pr-txt{background:var(--surface);border-radius:18px;padding:16px;width:min(100%,460px);box-shadow:var(--shadow)}
+.pr-txt p{margin:0 0 8px;font:600 14px Figtree,system-ui,sans-serif;color:var(--ink)}
+.pr-txt textarea{width:100%;box-sizing:border-box;height:200px;border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.4 Figtree,system-ui,sans-serif;color:var(--text);background:var(--bg)}
+.pr-txt button{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font:600 15px Figtree,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -250,30 +334,35 @@ input.plain{padding:0 14px}
       </div>
     </header>
 
-    <!-- Barra discreta de contexto: Mercado opcional (camada secundária) + Histórico -->
+    <!-- Barra discreta de contexto: Mercado opcional + Zero Imposto + Histórico -->
     <div class="ctx-bar">
       <button type="button" class="mkt-pill" id="abrir-mercados" title="Opcional: escolher ou ver mercados da região">
         <span>📍 <span id="mercado-chip-txt">Mercado: Geral (opcional)</span></span>
       </button>
-      <button type="button" class="pill-btn" id="abrir-historico">
-        🧾 Histórico
-      </button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="pill-btn" id="abrir-zero-imposto" style="background:var(--mint);border-color:var(--chip-gb);font-weight:600">
+          ⚖️ Impostos
+        </button>
+        <button type="button" class="pill-btn" id="abrir-historico">
+          🧾 Histórico
+        </button>
+      </div>
     </div>
 
-    <!-- Abas principais: 1º Carrinho Básico (Foco inicial) | 2º Comparar Preços & Corredor -->
+    <!-- Abas principais: 1º Carrinho Básico | 2º Comparar Preços | 3º Receitas (Redinha Social) -->
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn" id="tab-lista" role="tab" aria-selected="true">🛒 Montar carrinho <span id="badge-lista"></span></button>
-      <button type="button" class="tab-btn" id="tab-comp" role="tab" aria-selected="false">⚖️ Comparar preços</button>
+      <button type="button" class="tab-btn" id="tab-lista" role="tab" aria-selected="true">🛒 Carrinho <span id="badge-lista"></span></button>
+      <button type="button" class="tab-btn" id="tab-comp" role="tab" aria-selected="false">⚖️ Comparar</button>
+      <button type="button" class="tab-btn" id="tab-rec" role="tab" aria-selected="false">🍽️ Receitas</button>
     </div>
 
     <!-- ABA 1 (PRIMÁRIA / CARRO-CHEFE): Montar o carrinho básico primeiro -->
     <div id="painel-lista" class="list">
       <div class="card hero-card">
-        <label class="field" for="novo">Monte seu carrinho básico</label>
-        <p class="hint">Escolha ou adicione os produtos que você precisa. Depois você pode comparar marcas e preços.</p>
+        <label class="field" for="novo" style="margin-bottom:10px">Monte seu carrinho básico</label>
         <div class="add">
-          <input type="text" class="plain" id="novo" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Arroz 5 kg, Leite 1 L...">
-          <button type="button" class="btn primary" id="add">+ Pôr</button>
+          <input type="text" class="plain" id="novo" autocomplete="off" enterkeyhint="done" placeholder="Ex.: Arroz, Leite...">
+          <button type="button" class="btn primary" id="add">+ Adicionar</button>
         </div>
         <div style="margin-top:8px">
           <button type="button" class="btn" id="compra-direta-btn" style="min-height:44px;font-size:14px">🎙️ Falar item e preço</button>
@@ -332,6 +421,37 @@ input.plain{padding:0 14px}
 
       <div class="list" id="comp" hidden></div>
       <div class="list" id="comps-salvas-box"></div>
+    </div>
+
+
+    <!-- ABA 3: Camada de Receitas & Produtos -->
+    <div id="painel-rec" class="list" hidden>
+      <div class="card" style="padding:14px 16px">
+        <div id="minha-conta-social-bar" class="my-social-bar" style="margin-top:0"></div>
+      </div>
+
+      <div class="card hero-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <label class="field" style="margin:0">Mural de receitas e produtos</label>
+          <button type="button" class="btn primary" id="abrir-nova-receita-btn" style="width:auto;min-height:40px;padding:0 14px;font-size:13px">+ Postar</button>
+        </div>
+        <div id="rec-perfil-aviso" class="notice ok" style="margin-top:10px" hidden></div>
+      </div>
+
+      <div class="rec-filter-box">
+        <p class="sec-title" style="margin:0">Filtrar por categoria</p>
+        <div class="rec-filter-bar">
+          <button type="button" class="chip rec-fchip" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="chip rec-fchip" data-f="sem_gluten" aria-pressed="false">🌾 Sem glúten</button>
+          <button type="button" class="chip rec-fchip" data-f="sem_lactose" aria-pressed="false">🥛 Sem lactose</button>
+          <button type="button" class="chip rec-fchip" data-f="academia" aria-pressed="false">🏋️ Academia</button>
+          <button type="button" class="chip rec-fchip" data-f="dieta" aria-pressed="false">🥗 Dieta</button>
+          <button type="button" class="chip rec-fchip" id="chip-salvas-count" data-f="salvas" aria-pressed="false">🔖 Salvos 0/15</button>
+        </div>
+      </div>
+
+      <div id="lista-receitas" class="rec-grid"></div>
+      <button type="button" class="rec-top-fab" id="voltar-topo-rec-btn" hidden title="Voltar ao topo das receitas">↑ Topo</button>
     </div>
 
     <div class="bar" id="cartbar"></div>
@@ -402,6 +522,25 @@ input.plain{padding:0 14px}
 </div>
 
 <script>
+/* avisos sem alert(): toast curto e caixa com texto para copiar à mão */
+function avisar(msg){
+  var t=document.getElementById('pr-toast');
+  if(!t){t=document.createElement('div');t.id='pr-toast';t.className='pr-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(avisar._t);avisar._t=setTimeout(function(){t.classList.remove('on')},3800);
+}
+function mostrarTexto(texto,titulo){
+  var bg=document.createElement('div');bg.className='pr-txt-bg';
+  var box=document.createElement('div');box.className='pr-txt';
+  var p=document.createElement('p');p.textContent=titulo||'Copie o texto abaixo';
+  var ta=document.createElement('textarea');ta.readOnly=true;ta.value=texto;
+  var b=document.createElement('button');b.type='button';b.textContent='Fechar';
+  b.onclick=function(){bg.remove()};bg.onclick=function(e){if(e.target===bg)bg.remove()};
+  box.appendChild(p);box.appendChild(ta);box.appendChild(b);bg.appendChild(box);document.body.appendChild(bg);
+  ta.focus();ta.select();
+}
+</script>
+<script>
 (function(){
   // Mercados da região com card compacto (miniatura + horário + link de encarte/ofertas quando público)
   var MERCADOS=[
@@ -441,6 +580,7 @@ input.plain{padding:0 14px}
       recentes=[mercadoAtual].concat(recentes.filter(function(r){return norm(r)!==norm(mercadoAtual)})).slice(0,4);
       salvar();
     }
+  
     atualizarChipMercado();
     renderItens();
   }
@@ -592,14 +732,19 @@ input.plain{padding:0 14px}
 
   // Abas principais: 1º Montar Carrinho (primário) | 2º Comparar Preços (secundário)
   function mudarAba(aba){
-    var isComp=aba==="comp";
+    var isComp=(aba==="comp");
+    var isRec=(aba==="rec");
     $("tab-comp").setAttribute("aria-selected",String(isComp));
-    $("tab-lista").setAttribute("aria-selected",String(!isComp));
+    $("tab-rec").setAttribute("aria-selected",String(isRec));
+    $("tab-lista").setAttribute("aria-selected",String(!isComp&&!isRec));
     $("painel-comp").hidden=!isComp;
-    $("painel-lista").hidden=isComp;
+    $("painel-rec").hidden=!isRec;
+    $("painel-lista").hidden=(isComp||isRec);
+    if(isRec)renderReceitas();
   }
   $("tab-lista").onclick=function(){mudarAba("lista")};
   $("tab-comp").onclick=function(){mudarAba("comp")};
+  $("tab-rec").onclick=function(){mudarAba("rec")};
 
 
   function atualizarModoCorredor(){
@@ -657,7 +802,13 @@ input.plain{padding:0 14px}
     return Math.round(r*(.9+h/1000*.24)*100)/100;
   }
   function adicionar(nome,noCarrinho){
-    nome=nome.trim();if(nome.length<2)return;
+    nome=(nome||"").trim();
+    if(nome.length<2){
+      var inp=$("novo");
+      inp.focus();
+      inp.placeholder="Digite um produto primeiro (ex.: Arroz)...";
+      return;
+    }
     var ex=itens.filter(function(i){return norm(i.nome)===norm(nome)})[0];
     var tg=catTags(nome).concat(selTags).filter(uniq);
     var vaiProCarrinho=(noCarrinho!==false);
@@ -834,6 +985,29 @@ input.plain{padding:0 14px}
   var selTags=[],opener=null;
   function uniq(k,i,a){return a.indexOf(k)===i}
 
+  var CESTA_ZERO_IMPOSTO=[
+    {cat:"Grãos e Cereais",itens:["Arroz","Feijão","Milho / Fubá","Farinha de mandioca","Farinha de trigo","Aveia","Massas alimentícias (macarrão)"]},
+    {cat:"Proteínas e Laticínios",itens:["Carnes (bovina, suína, aves e peixes)","Ovos","Leite fluido e leite em pó","Queijos (muçarela, minas, coalho, prato, ricota)","Manteiga"]},
+    {cat:"Padaria e Matinais",itens:["Pão francês (pão de sal)","Café","Açúcar","Óleo de soja / babaçu","Margarina"]},
+    {cat:"Hortifrúti e Raízes",itens:["Frutas frescas (banana, maçã, laranja, mamão, etc.)","Legumes e verduras","Batata, mandioca, inhame e cebola","Sal de cozinha"]}
+  ];
+
+  var PRODUTOS_MAIS_IMPOSTO=[
+    {cat:"Bebidas e Alcoólicos (Imposto Seletivo / Padrão)",itens:["Refrigerantes","Cervejas e bebidas alcoólicas","Bebidas açucaradas / energéticos"]},
+    {cat:"Tabaco e Derivados",itens:["Cigarros / fumo / derivados de tabaco"]},
+    {cat:"Ultraprocessados / Outros Tributados",itens:["Salgadinhos de pacote","Biscoitos recheados e doces","Sorvetes e chocolates industrializados","Produtos de limpeza e perfumaria padrão"]}
+  ];
+
+  function ehCestaBasicaZeroImposto(n){
+    var s=' '+norm(n)+' ';
+    return / (arroz|feijao|leite|ovo|ovos|cafe|acucar|manteiga|margarina|oleo|farinha|macarrao|massa|pao frances|pao de sal|carne|frango|peixe|porco|suina|bovina|queijo|banana|maca|laranja|mamao|tomate|cebola|batata|mandioca|cenoura|alface|sal|aveia|fuba|milho) /.test(s);
+  }
+
+  function ehProdutoComMaisImposto(n){
+    var s=' '+norm(n)+' ';
+    return / (refrigerante|cerveja|vinho|alcool|bebida alcoolica|energetico|cigarro|fumo|tabaco|salgadinho|biscoito recheado|chocolate|sorvete|bala|chiclete) /.test(s);
+  }
+
   function ehHigieneOuLimpeza(n){
     return / (papel higienico|papel toalha|guardanapo|sabao|detergente|amaciante|desinfetante|agua sanitaria|shampoo|condicionador|sabonete|creme dental|pasta de dente|fralda|lenço|lenco|esponja) /.test(' '+norm(n)+' ');
   }
@@ -869,6 +1043,8 @@ input.plain{padding:0 14px}
     if(h('folha_tripla'))o.qual.push('📄 Folha Tripla (maior rendimento)');
     else if(h('folha_dupla'))o.qual.push('📄 Folha Dupla (maior rendimento)');
     if(h('concentrado'))o.qual.push('💧 Fórmula Concentrada');
+    if(ehCestaBasicaZeroImposto(it.nome))o.pos.push('🟢 Zero Imposto (Cesta Básica)');
+    else if(ehProdutoComMaisImposto(it.nome))o.obj.push('🔴 +Imposto (Seletivo / Padrão)');
     if(ehHigieneOuLimpeza(it.nome))return o;
     if(h('zero_lactose'))o.pos.push('✓ Zero Lactose');
     if(h('gluten'))o.qual.push('🌾 Contém Glúten');
@@ -1036,7 +1212,7 @@ input.plain{padding:0 14px}
         var lb=el('label','tg'),tx=el('span'),cb=el('input');
         tx.appendChild(el('strong',null,x[1]));if(x[2])tx.appendChild(el('small',null,x[2]));
         cb.type='checkbox';cb.setAttribute('role','switch');cb.checked=!!perfil[x[0]];
-        cb.onchange=function(){perfil[x[0]]=cb.checked;try{localStorage.setItem('pr:perfil',JSON.stringify(perfil))}catch(e){}atualizarBadge();renderItens()};
+        cb.onchange=function(){perfil[x[0]]=cb.checked;try{localStorage.setItem('pr:perfil',JSON.stringify(perfil))}catch(e){}atualizarBadge();renderItens();renderReceitas();};
         lb.appendChild(tx);lb.appendChild(cb);lb.appendChild(el('span','sw'));l.appendChild(lb);
       });
       body.appendChild(l);
@@ -1137,9 +1313,9 @@ input.plain{padding:0 14px}
         if(navigator.share){
           navigator.share({title:'Compra Preço Raiz',text:texto}).catch(function(){});
         }else if(navigator.clipboard){
-          navigator.clipboard.writeText(texto).then(function(){alert('Resumo copiado! Agora é só colar no WhatsApp.')});
+          navigator.clipboard.writeText(texto).then(function(){avisar('Resumo copiado! Agora é só colar no WhatsApp.')});
         }else{
-          alert(texto);
+          mostrarTexto(texto,'Copie o resumo da compra');
         }
       });
       b.appendChild(shareBtn);
@@ -1216,6 +1392,83 @@ input.plain{padding:0 14px}
     });
   }
   $('abrir-historico').onclick=abrirHistoricoCompras;
+
+  function abrirGuiaZeroImposto(){
+    op2=$('abrir-zero-imposto');modo='zero-imposto';
+    abrirSheet('⚖️ Guia de Impostos');
+    var b=limpar2();
+    var abaAtiva='zero';
+
+    var subTabs=el('div','tabs');
+    var tabZero=el('button','tab-btn','🟢 Zero Imposto');
+    var tabMais=el('button','tab-btn','🔴 + Imposto');
+    tabZero.type=tabMais.type='button';
+    tabZero.setAttribute('role','tab');tabMais.setAttribute('role','tab');
+    tabZero.setAttribute('aria-selected','true');tabMais.setAttribute('aria-selected','false');
+    subTabs.appendChild(tabZero);subTabs.appendChild(tabMais);
+    b.appendChild(subTabs);
+
+    var avisoBox=el('div');
+    b.appendChild(avisoBox);
+
+    var wrapBusca=el('div','input-wrap');
+    var inpBusca=el('input','plain');
+    inpBusca.type='text';
+    inpBusca.placeholder='Buscar produto...';
+    inpBusca.setAttribute('aria-label','Buscar produto por tributação');
+    wrapBusca.appendChild(inpBusca);
+    b.appendChild(wrapBusca);
+
+    var cont=el('div','list');
+    b.appendChild(cont);
+
+    function renderListaTributacao(){
+      var isZero=(abaAtiva==='zero');
+      tabZero.setAttribute('aria-selected',String(isZero));
+      tabMais.setAttribute('aria-selected',String(!isZero));
+      avisoBox.innerHTML='';
+      if(isZero){
+        avisoBox.appendChild(nota('save','Alíquota Zero (Cesta Básica)','Sem cobrança de imposto na cesta básica nacional. Confira na nota para não pagar imposto indevido.'));
+      }else{
+        avisoBox.appendChild(nota('high','Produtos com + Imposto','Sujeitos a tributação padrão e/ou Imposto Seletivo (como bebidas alcoólicas, açucaradas e tabaco).'));
+      }
+
+      cont.innerHTML='';
+      var q=norm(inpBusca.value);
+      var fonte=isZero?CESTA_ZERO_IMPOSTO:PRODUTOS_MAIS_IMPOSTO;
+      var achou=false;
+      fonte.forEach(function(grupo){
+        var filtrados=grupo.itens.filter(function(item){
+          return !q||norm(item).indexOf(q)>-1||norm(grupo.cat).indexOf(q)>-1;
+        });
+        if(!filtrados.length)return;
+        achou=true;
+        var card=el('div','card item');
+        card.appendChild(el('strong',null,grupo.cat));
+        var chips=el('div','chips');
+        filtrados.forEach(function(nomeItem){
+          var btn=el('button','chip','+ '+nomeItem);
+          btn.type='button';
+          btn.onclick=function(){
+            adicionar(nomeItem,true);
+            fecharSheet2();
+          };
+          chips.appendChild(btn);
+        });
+        card.appendChild(chips);
+        cont.appendChild(card);
+      });
+      if(!achou){
+        cont.appendChild(el('p','hint','Nenhum produto encontrado nessa categoria.'));
+      }
+    }
+
+    tabZero.onclick=function(){abaAtiva='zero';renderListaTributacao()};
+    tabMais.onclick=function(){abaAtiva='mais';renderListaTributacao()};
+    inpBusca.addEventListener('input',renderListaTributacao);
+    renderListaTributacao();
+  }
+  $('abrir-zero-imposto').onclick=abrirGuiaZeroImposto;
 
   // IA diária gratuita
   var IA_LIMITE_DIARIO=5;
@@ -1404,8 +1657,9 @@ input.plain{padding:0 14px}
   }
 
   function passoVozNome(destino,dados){
+    var isComp=(destino==='comparacao');
     renderEtapaSegurarFalar({
-      etapaLabel:'1/3',titulo:'Fale o nome do produto',
+      etapaLabel:isComp?'1/3':'1/2',titulo:'Fale o nome do produto',
       aoProcessarTexto:function(txt){
         var nome=limparNomeFalado(txt);
         if(!nome||nome.length<2){passoVozNome(destino,dados);return;}
@@ -1415,12 +1669,19 @@ input.plain{padding:0 14px}
     });
   }
   function passoVozPreco(destino,dados){
+    var isComp=(destino==='comparacao');
     renderEtapaSegurarFalar({
-      etapaLabel:'2/3',titulo:'Fale o preço',
+      etapaLabel:isComp?'2/3':'2/2',titulo:'Fale o preço',
       aoProcessarTexto:function(txt){
         var vals=ler(txt),pNum=vals.length?vals[0]:falaPreco(txt);
         if(!pNum||pNum<=0){passoVozPreco(destino,dados);return;}
-        dados.p=String(pNum).replace('.',',');dados.brutoPreco=txt;passoVozTamanho(destino,dados);
+        dados.p=String(pNum).replace('.',',');dados.brutoPreco=txt;
+        if(isComp){
+          passoVozTamanho(destino,dados);
+        }else{
+          dados.t='';
+          regDados(null,null,dados,false,destino);
+        }
       },
       aoDigitar:function(){regDados(null,'Digite o preço e confira os dados.',dados,false,destino)}
     });
@@ -1441,9 +1702,9 @@ input.plain{padding:0 14px}
     k=k||{};destino=destino||'carrinho';var b=limpar2();
     if(msg)b.appendChild(nota('warn','Confira os dados',msg));
     if(foto){var im=el('img','thumb big');im.src=foto;im.alt='Foto temporária';b.appendChild(im)}
-    var ni=campo(b,'Produto e marca (ex.: Arroz Camil)','Nome e marca',k.n);
+    var ni=campo(b,'Produto (ex.: Arroz, Leite)','Nome do produto',k.n);
     var pi=campo(b,'Preço (ex.: 24,90)','Preço',k.p);
-    var ti=campo(b,'Tamanho (ex.: 5 kg, 1 L, 12x60 m)','Tamanho',k.t);
+    var ti=destino==='comparacao'?campo(b,'Tamanho (ex.: 5 kg, 1 L, 12x60 m)','Tamanho',k.t):{value:''};
     var iaTexto=k.iaTexto||"";
 
     if(comIA){
@@ -1694,12 +1955,942 @@ input.plain{padding:0 14px}
     }));
   };
 
+var RECEITAS_PADRAO = [
+    {
+      id: "r1",
+      titulo: "Panqueca Proteica de Banana e Aveia",
+      autor: "Camila Souza · Treino Matinal",
+      tempo: "10 min · 320 kcal",
+      corFundo: "linear-gradient(135deg,#2E6F40,#58A46C)",
+      foto: "",
+      tags: ["sem_lactose", "academia", "dieta"],
+      resumo: "Rápida, sem lactose e boa para pós-treino ou café da manhã leve.",
+      ingredientes: ["2 ovos", "1 banana madura", "3 colheres de sopa de aveia em flocos", "1 pitada de canela", "1 fio de óleo de coco"],
+      preparo: ["Amasse bem a banana com os ovos e a canela.", "Misture a aveia até formar uma massa cremosa.", "Asse em frigideira antiaderente em fogo baixo por 2 minutos de cada lado."]
+    },
+    {
+      id: "r2",
+      titulo: "Frango Desfiado Cremoso com Batata Doce",
+      autor: "Rafael Mendes · Foco Academia",
+      tempo: "25 min · 410 kcal",
+      corFundo: "linear-gradient(135deg,#8A5A18,#D98A2B)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia"],
+      resumo: "Sem glúten e sem lactose, com proteína magra e carboidrato de absorção gradual.",
+      ingredientes: ["300 g de peito de frango", "2 batatas doces médias", "1 tomate picado", "1 cebola pequena", "Alho, cheiro-verde e sal a gosto"],
+      preparo: ["Cozinhe o frango e desfie; cozinhe a batata doce e amasse.", "Refogue cebola, alho e tomate e junte o frango desfiado.", "Sirva com a batata doce e finalize com cheiro-verde."]
+    },
+    {
+      id: "r3",
+      titulo: "Crepioca Salgada de Frango e Requeijão Zero Lactose",
+      autor: "Beatriz Lima · Dia a Dia Leve",
+      tempo: "12 min · 290 kcal",
+      corFundo: "linear-gradient(135deg,#255C6E,#4895A8)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "dieta"],
+      resumo: "Sem glúten e sem lactose, prática para jantar leve ou lanche da tarde.",
+      ingredientes: ["2 colheres de sopa de goma de tapioca", "1 ovo", "100 g de frango desfiado temperado", "1 colher de sopa de requeijão zero lactose"],
+      preparo: ["Misture a tapioca com o ovo e leve à frigideira até firmar.", "Coloque o frango desfiado e o requeijão zero lactose no centro.", "Dobre ao meio, aqueça por 1 minuto e sirva."]
+    },
+    {
+      id: "r4",
+      titulo: "Iogurte Natural com Chia, Morango e Mel",
+      autor: "Lucas Rocha · Lanche Rápido",
+      tempo: "5 min · 240 kcal",
+      corFundo: "linear-gradient(135deg,#8E2D45,#C85A72)",
+      foto: "",
+      tags: ["sem_gluten", "dieta"],
+      resumo: "Sem glúten e sem açúcar refinado, pronto em poucos minutos.",
+      ingredientes: ["1 pote de iogurte natural", "1 colher de sopa de chia", "6 morangos picados", "1 fio de mel"],
+      preparo: ["Misture a chia ao iogurte e aguarde 3 minutos.", "Adicione os morangos picados e finalize com o mel."]
+    },
+    {
+      id: "r5",
+      titulo: "Omelete de Claras com Espinafre e Tomate",
+      autor: "Thiago Alves · Dieta Leve",
+      tempo: "8 min · 210 kcal",
+      corFundo: "linear-gradient(135deg,#2B6E44,#68B684)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Baixa caloria, rica em proteína e sem glúten ou lactose.",
+      ingredientes: ["1 ovo inteiro + 3 claras", "1 xícara de folhas de espinafre", "1 tomate sem sementes picado", "1 pitada de sal e orégano"],
+      preparo: ["Bata levemente os ovos e claras com sal e orégano.", "Refogue o espinafre e o tomate por 1 minuto em fogo baixo.", "Despeje os ovos e tampe até firmar."]
+    },
+    {
+      id: "r6",
+      titulo: "Arroz Integral com Atum, Milho e Cenoura",
+      autor: "Mariana Prado · Marmita Rápida",
+      tempo: "15 min · 370 kcal",
+      corFundo: "linear-gradient(135deg,#9A5B13,#E29A3B)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Prato único simples de montar com ingredientes econômicos da despensa.",
+      ingredientes: ["1 xícara de arroz integral cozido", "1 lata de atum em água escorrido", "3 colheres de sopa de milho", "1/2 cenoura ralada", "1 fio de azeite e limão"],
+      preparo: ["Em uma tigela, misture o arroz integral com o atum escorrido.", "Acrescente o milho, a cenoura ralada, azeite e limão.", "Ajuste o sal e sirva morno ou frio."]
+    },
+    {
+      id: "r7",
+      titulo: "Bolo de Caneca de Cacau e Aveia (Sem Trigo)",
+      autor: "Juliana Costa · Lanche da Tarde",
+      tempo: "6 min · 260 kcal",
+      corFundo: "linear-gradient(135deg,#5C3622,#9B6243)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "dieta"],
+      resumo: "Sem farinha de trigo e sem leite, feito no micro-ondas em poucos minutos.",
+      ingredientes: ["1 ovo", "3 colheres de sopa de aveia", "1 colher de sopa de cacau 100%", "1 colher de chá de fermento em pó", "Adoçante ou mel a gosto"],
+      preparo: ["Misture todos os ingredientes direto na caneca até ficar homogêneo.", "Leve ao micro-ondas por 2 a 3 minutos.", "Espere amornar um pouco antes de comer."]
+    },
+    {
+      id: "r8",
+      titulo: "Patinho Moído Refogado com Abobrinha",
+      autor: "Diego Santana · Jantar Prático",
+      tempo: "18 min · 350 kcal",
+      corFundo: "linear-gradient(135deg,#7A2E2E,#C45A5A)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Corte magro com legumes que aumentam o volume do prato sem pesar.",
+      ingredientes: ["250 g de patinho moído", "1 abobrinha pequena em cubos", "1/2 cebola picada", "2 dentes de alho", "Sal, pimenta e cheiro-verde"],
+      preparo: ["Doure a carne moída com alho e cebola em fogo médio.", "Adicione a abobrinha em cubos e refogue até ficar macia.", "Finalize com cheiro-verde e ajuste o tempero."]
+    },
+    {
+      id: "r9",
+      titulo: "Overnight Oats com Maçã e Canela",
+      autor: "Fernanda Reis · Manhã Corrida",
+      tempo: "5 min · 295 kcal",
+      corFundo: "linear-gradient(135deg,#356859,#6AA392)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "dieta"],
+      resumo: "Prepare na noite anterior e tenha café da manhã pronto sem fogão.",
+      ingredientes: ["4 colheres de sopa de aveia", "1/2 xícara de bebida vegetal ou água", "1/2 maçã picada", "1 colher de chá de canela", "1 colher de chá de sementes de linhaça"],
+      preparo: ["Misture a aveia, a bebida e a linhaça em um pote com tampa.", "Adicione a maçã picada e a canela por cima.", "Deixe na geladeira por pelo menos 4 horas antes de consumir."]
+    },
+    {
+      id: "r10",
+      titulo: "Salada Completa de Grão-de-Bico, Ovo e Pepino",
+      autor: "Paula Nogueira · Fresca e Leve",
+      tempo: "12 min · 310 kcal",
+      corFundo: "linear-gradient(135deg,#2D6A4F,#74C69D)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Combinação nutritiva, sem glúten e sem lactose, ideal para dias quentes.",
+      ingredientes: ["1 xícara de grão-de-bico cozido", "2 ovos cozidos picados", "1/2 pepino em cubos", "8 tomates-cereja", "Azeite, limão e sal"],
+      preparo: ["Reúna o grão-de-bico, os ovos picados, o pepino e os tomates.", "Tempere com azeite, limão e sal na hora de servir.", "Misture bem e aproveite."]
+    },
+    {
+      id: "r11",
+      titulo: "Tilápia Assada ao Limão com Batatas",
+      autor: "Eduardo Lima · Almoço em Família",
+      tempo: "30 min · 380 kcal",
+      corFundo: "linear-gradient(135deg,#245E73,#5BA4BE)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Peixe leve com tempero simples de limão e ervas, sem glúten e sem lactose.",
+      ingredientes: ["2 filés de tilápia", "2 batatas médias em rodelas finas", "Suco de 1 limão", "2 colheres de sopa de azeite", "Alho, sal e salsinha"],
+      preparo: ["Tempere os filés e as rodelas de batata com limão, alho, sal e azeite.", "Disponha tudo em assadeira untada e leve ao forno médio por 25 minutos.", "Finalize com salsinha picada."]
+    },
+    {
+      id: "r12",
+      titulo: "Mingau de Aveia Salgado com Queijo Minas Frescal",
+      autor: "Aline Martins · Conforto Raiz",
+      tempo: "10 min · 330 kcal",
+      corFundo: "linear-gradient(135deg,#6B5B27,#B89F4A)",
+      foto: "",
+      tags: ["sem_gluten", "academia"],
+      resumo: "Opção diferente e saciante com aveia e queijo branco leve.",
+      ingredientes: ["4 colheres de sopa de aveia fina", "1 xícara de água ou caldo leve", "50 g de queijo minas frescal em cubos", "1 pitada de sal e cebolinha"],
+      preparo: ["Leve a aveia e a água ao fogo baixo mexendo até engrossar.", "Desligue o fogo e misture os cubos de queijo minas.", "Finalize com cebolinha."]
+    },
+    {
+      id: "r13",
+      titulo: "Wrap de Alface com Frango, Cenoura e Homus",
+      autor: "Gabriel Torres · Low Carb / Dieta",
+      tempo: "10 min · 250 kcal",
+      corFundo: "linear-gradient(135deg,#3A6B35,#7AB372)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia", "dieta"],
+      resumo: "Leve e crocante, sem pão e sem lactose, ótimo para lanche rápido.",
+      ingredientes: ["4 folhas grandes de alface americana", "120 g de frango desfiado", "2 colheres de sopa de pasta de grão-de-bico (homus)", "1/2 cenoura ralada"],
+      preparo: ["Passe uma camada de homus em cada folha de alface.", "Distribua o frango desfiado e a cenoura ralada.", "Enrole com cuidado e sirva."]
+    },
+    {
+      id: "r14",
+      titulo: "Purê de Mandioquinha com Carne de Panela Magra",
+      autor: "Sônia Ribeiro · Clássico do Dia a Dia",
+      tempo: "35 min · 430 kcal",
+      corFundo: "linear-gradient(135deg,#8C4A1E,#D4824A)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "academia"],
+      resumo: "Sem glúten e sem lactose, com energia e proteína para dias de treino pesado.",
+      ingredientes: ["3 mandioquinhas médias", "250 g de músculo ou coxão mole em cubos", "1 colher de chá de azeite", "1 cebola, alho, tomate e cheiro-verde"],
+      preparo: ["Cozinhe a carne com temperos até ficar macia.", "Cozinhe a mandioquinha e amasse com um fio de azeite e pitada de sal.", "Sirva o purê acompanhado da carne."]
+    },
+    {
+      id: "r15",
+      titulo: "Tigela de Mamão, Aveia e Sementes de Girassol",
+      autor: "Carla Duarte · Digestão Leve",
+      tempo: "5 min · 225 kcal",
+      corFundo: "linear-gradient(135deg,#B8541A,#F28C4B)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "dieta"],
+      resumo: "Simples, leve e sem glúten ou lactose para começar bem o dia.",
+      ingredientes: ["1/2 mamão papaia em cubos", "2 colheres de sopa de aveia", "1 colher de sobremesa de sementes de girassol", "1 fio de limão"],
+      preparo: ["Coloque o mamão picado em uma tigela.", "Polvilhe a aveia e as sementes de girassol.", "Finalize com gotas de limão."]
+    },
+    {
+      id: "r16",
+      titulo: "Escondidinho de Berinjela com Carne Moída",
+      autor: "Rodrigo Fonseca · Forno Prático",
+      tempo: "30 min · 360 kcal",
+      corFundo: "linear-gradient(135deg,#52325C,#8F609E)",
+      foto: "",
+      tags: ["sem_gluten", "sem_lactose", "dieta"],
+      resumo: "Sem glúten e sem lactose, substituindo o creme pesado por legumes assados.",
+      ingredientes: ["2 berinjelas médias", "250 g de carne moída magra", "1 tomate picado", "1/2 cebola, alho e ervas", "1 colher de sopa de azeite"],
+      preparo: ["Asse ou cozinhe as berinjelas até amolecer e amasse como purê.", "Refogue a carne moída com cebola, alho e tomate.", "Monte em refratário com a carne embaixo e a berinjela por cima e leve ao forno por 10 min."]
+    }
+  ];
+
+  var receitasUsuario = [];
+  try { receitasUsuario = JSON.parse(localStorage.getItem("pr:receitas_usuario") || "[]") || []; } catch (e) { receitasUsuario = []; }
+  function salvarReceitasUsuario() {
+    try { localStorage.setItem("pr:receitas_usuario", JSON.stringify(receitasUsuario.slice(0, 40))); } catch (e) {}
+  }
+
+  var LIMITE_SALVOS = 15;
+  var filtroReceitaAtivo = "todas";
+  var receitaAbertaId = null;
+  var recSocial = {};
+  try { recSocial = JSON.parse(localStorage.getItem("pr:receitas_social") || "{}") || {}; } catch (e) { recSocial = {}; }
+  function salvarRecSocial() {
+    try { localStorage.setItem("pr:receitas_social", JSON.stringify(recSocial)); } catch (e) {}
+  }
+  function getSocial(id) {
+    if (!recSocial[id]) recSocial[id] = { curtidas: 0, curtiu: false, salvo: false, comentarios: [] };
+    return recSocial[id];
+  }
+  function contarSalvos() {
+    return Object.keys(recSocial).filter(function (k) { return recSocial[k] && recSocial[k].salvo; }).length;
+  }
+
+  var contaSocial = { ativa: false, nome: "Você", bio: "Cozinha prática e econômica", avatar: "", seguidores: 0 };
+  try {
+    var cs = JSON.parse(localStorage.getItem("pr:conta_social") || "null");
+    if (cs && typeof cs === "object") contaSocial = Object.assign(contaSocial, cs);
+  } catch (e) {}
+  function salvarContaSocial() {
+    try { localStorage.setItem("pr:conta_social", JSON.stringify(contaSocial)); } catch (e) {}
+  }
+
+  var seguidoresMap = {
+    "Camila Souza": 1240,
+    "Rafael Mendes": 1580,
+    "Beatriz Lima": 890,
+    "Lucas Rocha": 430,
+    "Thiago Alves": 1120,
+    "Mariana Prado": 640,
+    "Juliana Costa": 1950,
+    "Diego Santana": 510,
+    "Fernanda Reis": 780,
+    "Paula Nogueira": 1030,
+    "Eduardo Lima": 420,
+    "Aline Martins": 310,
+    "Gabriel Torres": 1410,
+    "Sônia Ribeiro": 960,
+    "Carla Duarte": 540,
+    "Rodrigo Fonseca": 1190
+  };
+  var seguindoMap = {};
+  try { seguindoMap = JSON.parse(localStorage.getItem("pr:seguindo") || "{}") || {}; } catch (e) { seguindoMap = {}; }
+  function salvarSeguindo() {
+    try { localStorage.setItem("pr:seguindo", JSON.stringify(seguindoMap)); } catch (e) {}
+  }
+
+  function nomeBaseAutor(autorStr) {
+    return (autorStr || "Comunidade Preço Raiz").split("·")[0].trim();
+  }
+  function getSeguidoresAutor(nomeAutor) {
+    if (contaSocial.ativa && norm(nomeAutor) === norm(contaSocial.nome)) {
+      return contaSocial.seguidores || 0;
+    }
+    var base = seguidoresMap[nomeAutor] != null ? seguidoresMap[nomeAutor] : 120;
+    return base + (seguindoMap[nomeAutor] ? 1 : 0);
+  }
+  function formatarSeguidores(n) {
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(".0", "").replace(".", ",") + " mil";
+    return String(n);
+  }
+  function criarAvatarEl(nome, fotoUrl, grande) {
+    if (fotoUrl) {
+      var img = el("img", "rec-avatar" + (grande ? " lg" : ""));
+      img.src = fotoUrl;
+      img.alt = nome;
+      return img;
+    }
+    var iniciais = (nome || "PR").split(" ").filter(Boolean).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join("");
+    return el("span", "rec-avatar" + (grande ? " lg" : ""), iniciais || "PR");
+  }
+  function avatarAltaQualidade(src, cb) {
+    var im = new Image();
+    im.onload = function () {
+      var lado = Math.min(im.width, im.height);
+      var sx = Math.floor((im.width - lado) / 2);
+      var sy = Math.floor((im.height - lado) / 2);
+      var tam = Math.min(420, lado);
+      var c = document.createElement("canvas");
+      c.width = tam;
+      c.height = tam;
+      c.getContext("2d").drawImage(im, sx, sy, lado, lado, 0, 0, tam, tam);
+      cb(c.toDataURL("image/jpeg", 0.88));
+    };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+
+  function renderMinhaContaBar() {
+    var bar = $("minha-conta-social-bar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    var esq = el("div", "lft");
+    esq.style.gap = "10px";
+    esq.style.cursor = "pointer";
+    var nomeExib = contaSocial.ativa ? contaSocial.nome : "Seu perfil";
+    var fotoExib = contaSocial.ativa ? contaSocial.avatar : "";
+    esq.appendChild(criarAvatarEl(nomeExib, fotoExib, false));
+    var info = el("div");
+    var linhaNome = el("strong");
+    linhaNome.style.fontSize = "14px";
+    linhaNome.appendChild(document.createTextNode(nomeExib + " "));
+    if (contaSocial.ativa && (contaSocial.seguidores || 0) >= 1000) {
+      linhaNome.appendChild(el("span", "crown-badge", "👑 +1 mil"));
+    }
+    info.appendChild(linhaNome);
+    var postCount = todasAsReceitas().filter(function (r) { return norm(nomeBaseAutor(r.autor)) === norm(contaSocial.nome); }).length;
+    info.appendChild(el("small", null, contaSocial.ativa ? formatarSeguidores(contaSocial.seguidores || 0) + " seguidores · " + postCount + " receitas" : "Seu perfil"));
+    esq.appendChild(info);
+    esq.onclick = function () {
+      if (contaSocial.ativa) abrirPerfilSocial(contaSocial.nome, true);
+      else abrirConfigContaSocial();
+    };
+    bar.appendChild(esq);
+
+    var btnCfg = el("button", "pill-btn", contaSocial.ativa ? "Ver perfil" : "+ Foto");
+    btnCfg.type = "button";
+    btnCfg.onclick = function () {
+      if (contaSocial.ativa) abrirPerfilSocial(contaSocial.nome, true);
+      else abrirConfigContaSocial();
+    };
+    bar.appendChild(btnCfg);
+  }
+
+  function abrirConfigContaSocial() {
+    op2 = $("minha-conta-social-bar");
+    modo = "conta-social";
+    abrirSheet(contaSocial.ativa ? "Editar Perfil Social" : "Criar Perfil Social (Opcional)");
+    var b = limpar2();
+
+    var prevWrap = el("div");
+    prevWrap.style.display = "flex";
+    prevWrap.style.flexDirection = "column";
+    prevWrap.style.alignItems = "center";
+    prevWrap.style.gap = "8px";
+    var fotoTemp = contaSocial.avatar || "";
+    function atualizarPrev() {
+      prevWrap.innerHTML = "";
+      prevWrap.appendChild(criarAvatarEl(inpNome ? inpNome.value.trim() || "Você" : contaSocial.nome, fotoTemp, true));
+    }
+    b.appendChild(prevWrap);
+
+    var inpNome = campo(b, "Seu nome ou apelido (ex.: João Silva)", "Nome público", contaSocial.ativa ? contaSocial.nome : "");
+    var inpBio = campo(b, "Frase curta (ex.: Receitas rápidas do dia a dia)", "Bio", contaSocial.bio || "");
+    inpNome.addEventListener("input", atualizarPrev);
+    atualizarPrev();
+
+    b.appendChild(bt("", "📸 Escolher foto redonda (alta qualidade)", function () {
+      var i = el("input");
+      i.type = "file";
+      i.accept = "image/*";
+      i.onchange = function () {
+        var f = i.files && i.files[0];
+        if (!f) return;
+        var u = URL.createObjectURL(f);
+        avatarAltaQualidade(u, function (d) {
+          URL.revokeObjectURL(u);
+          if (d) { fotoTemp = d; atualizarPrev(); }
+        });
+      };
+      i.click();
+    }));
+
+    b.appendChild(bt("primary", "Salvar perfil social", function () {
+      contaSocial.ativa = true;
+      contaSocial.nome = inpNome.value.trim() || "Membro Preço Raiz";
+      contaSocial.bio = inpBio.value.trim() || "Compartilhando receitas e economia";
+      contaSocial.avatar = fotoTemp;
+      salvarContaSocial();
+      fecharSheet2();
+      renderMinhaContaBar();
+      renderReceitas();
+    }));
+
+    if (contaSocial.ativa) {
+      b.appendChild(bt("", "Ver meu perfil (Postadas e Curtidas)", function () {
+        abrirPerfilSocial(contaSocial.nome, true);
+      }));
+    }
+  }
+
+  function abrirPerfilSocial(nomeAutor, ehProprio) {
+    modo = "perfil-social";
+    abrirSheet(nomeAutor);
+    var b = limpar2();
+    var abaPerfil = "postadas";
+
+    function renderConteudoPerfil() {
+      b.innerHTML = "";
+      var segs = getSeguidoresAutor(nomeAutor);
+      var temCoroa = segs >= 1000;
+      var fotoAutor = ehProprio ? contaSocial.avatar : "";
+
+      var postadas = todasAsReceitas().filter(function (r) {
+        return norm(nomeBaseAutor(r.autor)) === norm(nomeAutor);
+      });
+      var curtidasLista = ehProprio ? todasAsReceitas().filter(function (r) {
+        return !!getSocial(r.id).curtiu;
+      }) : RECEITAS_PADRAO.filter(function (r) {
+        return norm(nomeBaseAutor(r.autor)) !== norm(nomeAutor);
+      }).slice(0, 4);
+
+      var headerCard = el("div", "card");
+      headerCard.style.display = "flex";
+      headerCard.style.flexDirection = "column";
+      headerCard.style.gap = "12px";
+
+      var topRow = el("div", "tt-profile-top");
+      topRow.appendChild(criarAvatarEl(nomeAutor, fotoAutor, true));
+
+      var infoCol = el("div", "tt-profile-info");
+      var nameLine = el("div", "tt-name-line");
+      nameLine.appendChild(el("strong", null, nomeAutor));
+      if (temCoroa) {
+        nameLine.appendChild(el("span", "crown-badge", "👑 +1 mil"));
+      }
+      infoCol.appendChild(nameLine);
+
+      var statsInline = el("div", "tt-stats-inline");
+      var stSeg = el("span", "tt-stat-item");
+      stSeg.innerHTML = "<b>" + formatarSeguidores(segs) + "</b> seguidores";
+      var stPost = el("span", "tt-stat-item");
+      stPost.innerHTML = "<b>" + postadas.length + "</b> receitas";
+      var stCurt = el("span", "tt-stat-item");
+      stCurt.innerHTML = "<b>" + curtidasLista.length + "</b> curtidas";
+      statsInline.appendChild(stSeg);
+      statsInline.appendChild(stPost);
+      statsInline.appendChild(stCurt);
+      infoCol.appendChild(statsInline);
+
+      if (ehProprio && contaSocial.bio) {
+        var bioSm = el("small", null, contaSocial.bio);
+        bioSm.style.color = "var(--muted)";
+        infoCol.appendChild(bioSm);
+      }
+      topRow.appendChild(infoCol);
+      headerCard.appendChild(topRow);
+
+      if (!ehProprio) {
+        var jaSegue = !!seguindoMap[nomeAutor];
+        var btnSeguir = bt(jaSegue ? "" : "primary", jaSegue ? "✓ Seguindo" : "+ Seguir", function () {
+          seguindoMap[nomeAutor] = !seguindoMap[nomeAutor];
+          salvarSeguindo();
+          renderConteudoPerfil();
+        });
+        btnSeguir.style.minHeight = "40px";
+        headerCard.appendChild(btnSeguir);
+      } else {
+        var btnEdit = bt("", "Editar perfil e foto", abrirConfigContaSocial);
+        btnEdit.style.minHeight = "38px";
+        headerCard.appendChild(btnEdit);
+      }
+      b.appendChild(headerCard);
+
+      var pTabs = el("div", "tabs");
+      pTabs.style.gridTemplateColumns = "1fr 1fr";
+      var tPost = el("button", "tab-btn", "Receitas (" + postadas.length + ")");
+      var tCurt = el("button", "tab-btn", "Curtidas (" + curtidasLista.length + ")");
+      tPost.type = tCurt.type = "button";
+      tPost.setAttribute("aria-selected", String(abaPerfil === "postadas"));
+      tCurt.setAttribute("aria-selected", String(abaPerfil === "curtidas"));
+      tPost.onclick = function () { abaPerfil = "postadas"; renderConteudoPerfil(); };
+      tCurt.onclick = function () { abaPerfil = "curtidas"; renderConteudoPerfil(); };
+      pTabs.appendChild(tPost);
+      pTabs.appendChild(tCurt);
+      b.appendChild(pTabs);
+
+      var feedList = el("div", "tt-feed-list");
+      var alvoLista = abaPerfil === "postadas" ? postadas : curtidasLista;
+      if (!alvoLista.length) {
+        feedList.appendChild(el("p", "hint", abaPerfil === "postadas" ? "Nenhuma receita postada ainda." : "Nenhuma receita curtida ainda."));
+      } else {
+        alvoLista.forEach(function (itemRec) {
+          var rc = el("div", "tt-mini-card");
+          var mTop = el("div", "tt-mini-top");
+          mTop.appendChild(el("strong", null, itemRec.titulo));
+          mTop.appendChild(el("small", null, itemRec.tempo || ""));
+          rc.appendChild(mTop);
+          if (itemRec.resumo) {
+            rc.appendChild(el("small", null, itemRec.resumo));
+          }
+          var verBtn = el("button", "chip", "Ver receita completa");
+          verBtn.type = "button";
+          verBtn.style.alignSelf = "flex-start";
+          verBtn.onclick = function () {
+            receitaAbertaId = itemRec.id;
+            fecharSheet2();
+            mudarAba("rec");
+            renderReceitas();
+          };
+          rc.appendChild(verBtn);
+          feedList.appendChild(rc);
+        });
+      }
+      b.appendChild(feedList);
+    }
+    renderConteudoPerfil();
+  }
+  function compartilharReceita(rec) {
+    var ingTxt = (rec.ingredientes || []).map(function (i) { return "• " + i; }).join("\n");
+    var texto = "🍽️ *" + rec.titulo + "* (" + (rec.autor || "Preço Raiz") + ")\n" +
+      (rec.resumo ? rec.resumo + "\n\n" : "\n") +
+      "*Ingredientes:*\n" + ingTxt + "\n\nFeito no *Preço Raiz*";
+    if (navigator.share) {
+      navigator.share({ title: rec.titulo, text: texto }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(texto).then(function () {
+        avisar("Receita copiada! Cole nas suas redes sociais ou WhatsApp.");
+      });
+    } else {
+      mostrarTexto(texto, "Copie a receita");
+    }
+  }
+
+  function todasAsReceitas() {
+    return receitasUsuario.concat(RECEITAS_PADRAO);
+  }
+
+  function receitaCompativelComPerfil(rec) {
+    var t = rec.tags || [];
+    // Se a pessoa marcou intolerância à lactose no perfil, prioriza/exige receitas sem lactose
+    if (perfil.lactose && t.indexOf("sem_lactose") === -1) return false;
+    // Se marcou sem glúten no perfil, exige receitas sem glúten
+    if (perfil.gluten && t.indexOf("sem_gluten") === -1) return false;
+    // Se marcou academia, exige receitas marcadas para academia
+    if (perfil.academia && t.indexOf("academia") === -1) return false;
+    // Se marcou dieta, exige receitas marcadas para dieta
+    if (perfil.dieta && t.indexOf("dieta") === -1) return false;
+    return true;
+  }
+
+  function organizarTextoReceita(textoBruto) {
+    var limpo = (textoBruto || "").replace(/\r\n/g, "\n").trim();
+    if (!limpo) return { ingredientes: [], preparo: [] };
+    var partes = limpo.split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (partes.length === 1 && limpo.length > 50) {
+      partes = limpo.split(/(?<=[.!?])\s+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    }
+    var ingredientes = [];
+    var preparo = [];
+    partes.forEach(function (linha) {
+      var semMarcador = linha.replace(/^[-*•\d]+[.)\s-]*/, "").trim();
+      var ehIng = /^(\d+\s*(x|colher|colheres|xicara|xícaras|g|kg|ml|l|unidade|unidades|ovo|ovos|banana|frango|leite|aveia|arroz|feijao|feijão|sal|acucar|açúcar|azeite|oleo|óleo|tomate|cebola|alho)|com\s+\d+)/i.test(semMarcador);
+      if (ehIng && preparo.length === 0) ingredientes.push(semMarcador);
+      else preparo.push(semMarcador);
+    });
+    if (!ingredientes.length && preparo.length > 1) {
+      ingredientes = preparo.slice(0, Math.min(3, preparo.length));
+      preparo = preparo.slice(ingredientes.length);
+    }
+    if (!preparo.length && ingredientes.length) {
+      preparo = ["Misture os ingredientes informados e prepare conforme sua preferência."];
+    }
+    return { ingredientes: ingredientes, preparo: preparo };
+  }
+
+  function renderReceitas() {
+    renderMinhaContaBar();
+    var chipSalvos = $("chip-salvas-count");
+    if (chipSalvos) chipSalvos.textContent = "🔖 Salvos " + contarSalvos() + "/" + LIMITE_SALVOS;
+    var box = $("lista-receitas");
+    if (!box) return;
+    box.innerHTML = "";
+    var topBtn = $("voltar-topo-rec-btn");
+    if (topBtn) topBtn.hidden = true;
+
+    var avisoPerfil = $("rec-perfil-aviso");
+    var filtrosPerfil = [];
+    if (perfil.gluten) filtrosPerfil.push("Sem glúten");
+    if (perfil.lactose) filtrosPerfil.push("Sem lactose");
+    if (perfil.academia) filtrosPerfil.push("Academia");
+    if (perfil.dieta) filtrosPerfil.push("Dieta");
+
+    if (avisoPerfil) {
+      if (filtrosPerfil.length) {
+        avisoPerfil.hidden = false;
+        avisoPerfil.innerHTML = "<span class=\"ico\">✓</span><div><b>Filtrado pelo seu perfil:</b> " + filtrosPerfil.join(" · ") + "</div>";
+      } else {
+        avisoPerfil.hidden = true;
+      }
+    }
+
+    var lista = todasAsReceitas().filter(function (rec) {
+      if (!receitaCompativelComPerfil(rec)) return false;
+      if (filtroReceitaAtivo && filtroReceitaAtivo === "salvas") {
+        return !!getSocial(rec.id).salvo;
+      }
+      if (filtroReceitaAtivo && filtroReceitaAtivo !== "todas") {
+        return (rec.tags || []).indexOf(filtroReceitaAtivo) > -1;
+      }
+      return true;
+    });
+
+    if (!lista.length) {
+      var vazio = el("div", "card item");
+      vazio.appendChild(el("strong", null, "Nenhuma receita encontrada com esse filtro"));
+      vazio.appendChild(el("small", null, "Troque o filtro acima, ajuste seu Perfil Alimentar ou toque em '+ Indicar receita' para publicar uma nova."));
+      box.appendChild(vazio);
+      return;
+    }
+
+    lista.forEach(function (rec) {
+      var aberta = (receitaAbertaId === rec.id);
+      var card = el("div", "rec-card");
+
+      var hero = el("div", "rec-hero");
+      hero.style.cursor = "pointer";
+      if (rec.foto) {
+        hero.style.backgroundImage = "url('" + rec.foto + "')";
+      } else {
+        hero.style.background = rec.corFundo || "linear-gradient(135deg,#1E6B38,#4E9A65)";
+      }
+      var heroInner = el("div", "rec-hero-inner");
+      heroInner.appendChild(el("h3", null, rec.titulo));
+      var nomeAut = nomeBaseAutor(rec.autor);
+      var segsAut = getSeguidoresAutor(nomeAut);
+      var ehMeuPost = contaSocial.ativa && norm(nomeAut) === norm(contaSocial.nome);
+      var fotoAut = ehMeuPost ? contaSocial.avatar : (rec.avatar || "");
+      var autRow = el("div", "rec-author-row");
+      var autBtn = el("button", "rec-avatar-btn");
+      autBtn.type = "button";
+      autBtn.appendChild(criarAvatarEl(nomeAut, fotoAut, false));
+      var autTxt = el("span");
+      autTxt.appendChild(document.createTextNode(nomeAut + " "));
+      if (segsAut >= 1000) {
+        autTxt.appendChild(el("span", "crown-badge", "👑 " + formatarSeguidores(segsAut)));
+      } else {
+        autTxt.appendChild(el("small", null, "· " + formatarSeguidores(segsAut) + " seg."));
+      }
+      autBtn.appendChild(autTxt);
+      autBtn.onclick = function (ev) {
+        ev.stopPropagation();
+        abrirPerfilSocial(nomeAut, ehMeuPost);
+      };
+      autRow.appendChild(autBtn);
+      autRow.appendChild(el("span", null, (aberta ? "▲ Fechar" : "▼ Ver")));
+      heroInner.appendChild(autRow);
+      hero.appendChild(heroInner);
+      hero.onclick = function () {
+        receitaAbertaId = aberta ? null : rec.id;
+        renderReceitas();
+      };
+      card.appendChild(hero);
+
+      var body = el("div", "rec-body");
+      if (rec.resumo) body.appendChild(el("p", "rec-summary", rec.resumo));
+
+      var selosBox = el("div", "seals");
+      (rec.tags || []).forEach(function (tg) {
+        var mapLabel = { sem_gluten: "🌾 Sem glúten", sem_lactose: "🥛 Sem lactose", academia: "🏋️ Academia", dieta: "🥗 Dieta" };
+        if (mapLabel[tg]) selosBox.appendChild(el("span", "seal s-pos", mapLabel[tg]));
+      });
+      if (selosBox.childNodes.length) body.appendChild(selosBox);
+
+      if (aberta) {
+        var ingBox = el("div", "rec-ing-box");
+        ingBox.appendChild(el("strong", null, "🛒 Ingredientes da receita"));
+        var ul = el("ul", "rec-ing-list");
+        (rec.ingredientes || []).forEach(function (ing) {
+          ul.appendChild(el("li", null, ing));
+        });
+        ingBox.appendChild(ul);
+        body.appendChild(ingBox);
+
+        if (rec.preparo && rec.preparo.length) {
+          var prepBox = el("div", "rec-ing-box");
+          prepBox.appendChild(el("strong", null, "👩‍🍳 Como preparar"));
+          var ol = el("ol", "rec-steps");
+          rec.preparo.forEach(function (p) { ol.appendChild(el("li", null, p)); });
+          prepBox.appendChild(ol);
+          body.appendChild(prepBox);
+        }
+
+        var btnCarrinho = bt("primary", "+ Levar ingredientes ao carrinho", function () {
+          (rec.ingredientes || []).forEach(function (ing) {
+            var nomeLimpo = ing.replace(/^\d+[\d.,/]*\s*(x|colheres?\s+de\s+(sopa|chá)|xícaras?|xicaras?|g|kg|ml|l|unidades?|und)?\s*(de\s+)?/i, "").trim() || ing;
+            adicionar(nomeLimpo, true);
+          });
+          mudarAba("lista");
+        });
+        btnCarrinho.style.minHeight = "44px";
+        btnCarrinho.style.fontSize = "14px";
+        body.appendChild(btnCarrinho);
+      } else {
+        var abrirBtn = bt("", "Ver ingredientes e preparo", function () {
+          receitaAbertaId = rec.id;
+          renderReceitas();
+        });
+        abrirBtn.style.minHeight = "40px";
+        abrirBtn.style.fontSize = "13px";
+        body.appendChild(abrirBtn);
+      }
+
+      var soc = getSocial(rec.id);
+      var baseCurtidas = (rec.curtidasBase || 12) + (soc.curtidas || 0);
+      var sBar = el("div", "rec-social-bar");
+      var sLeft = el("div", "rec-social-left");
+
+      var btnCurtir = el("button", "rec-act-btn", (soc.curtiu ? "💚" : "👍") + " " + baseCurtidas);
+      btnCurtir.type = "button";
+      btnCurtir.setAttribute("aria-pressed", String(!!soc.curtiu));
+      btnCurtir.onclick = function () {
+        soc.curtiu = !soc.curtiu;
+        soc.curtidas = soc.curtiu ? 1 : 0;
+        salvarRecSocial();
+        renderReceitas();
+      };
+
+      var btnSalvar = el("button", "rec-act-btn", (soc.salvo ? "🔖 Salva (" + contarSalvos() + "/15)" : "📑 Salvar"));
+      btnSalvar.type = "button";
+      btnSalvar.setAttribute("aria-pressed", String(!!soc.salvo));
+      btnSalvar.onclick = function () {
+        if (!soc.salvo && contarSalvos() >= LIMITE_SALVOS) {
+          avisar("Limite de " + LIMITE_SALVOS + " receitas salvas atingido. Remova uma salva antes de adicionar outra.");
+          return;
+        }
+        soc.salvo = !soc.salvo;
+        salvarRecSocial();
+        renderReceitas();
+      };
+
+      var btnComentar = el("button", "rec-act-btn", "💬 " + ((soc.comentarios && soc.comentarios.length) || 0));
+      btnComentar.type = "button";
+
+      sLeft.appendChild(btnCurtir);
+      sLeft.appendChild(btnSalvar);
+      sLeft.appendChild(btnComentar);
+
+      var btnShare = el("button", "rec-act-btn", "📤 Compartilhar");
+      btnShare.type = "button";
+      btnShare.onclick = function () { compartilharReceita(rec); };
+
+      sBar.appendChild(sLeft);
+      sBar.appendChild(btnShare);
+      body.appendChild(sBar);
+
+      var cBox = el("div", "rec-comments-box");
+      cBox.hidden = !(soc.comentarios && soc.comentarios.length > 0 && aberta);
+      btnComentar.onclick = function () {
+        cBox.hidden = !cBox.hidden;
+        if (!cBox.hidden) {
+          var inpC = cBox.querySelector("input");
+          if (inpC) inpC.focus();
+        }
+      };
+
+      (soc.comentarios || []).forEach(function (cm) {
+        var ci = el("div", "rec-comment-item");
+        ci.innerHTML = "<b>" + (cm.autor || "Você") + ":</b> " + cm.texto;
+        cBox.appendChild(ci);
+      });
+
+      var cForm = el("div", "rec-comment-form");
+      var cInput = document.createElement("input");
+      cInput.type = "text";
+      cInput.placeholder = "Comentar na receita...";
+      var cSend = document.createElement("button");
+      cSend.type = "button";
+      cSend.textContent = "Enviar";
+      function enviarComent() {
+        var txtC = (cInput.value || "").trim();
+        if (!txtC) return;
+        soc.comentarios = soc.comentarios || [];
+        soc.comentarios.push({ autor: "Você", texto: txtC });
+        salvarRecSocial();
+        receitaAbertaId = rec.id;
+        renderReceitas();
+      }
+      cSend.onclick = enviarComent;
+      cInput.addEventListener("keydown", function (e) { if (e.key === "Enter") enviarComent(); });
+      cForm.appendChild(cInput);
+      cForm.appendChild(cSend);
+      cBox.appendChild(cForm);
+      body.appendChild(cBox);
+
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+
+    atualizarBotaoTopoReceitas();
+  }
+
+  function atualizarBotaoTopoReceitas() {
+    var topBtn = $("voltar-topo-rec-btn");
+    var painelRec = $("painel-rec");
+    if (!topBtn || !painelRec || painelRec.hidden) return;
+    var rolou = (window.scrollY || window.pageYOffset || 0) > 260;
+    topBtn.hidden = !rolou;
+  }
+
+  if ($("voltar-topo-rec-btn")) {
+    $("voltar-topo-rec-btn").onclick = function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
+  window.addEventListener("scroll", atualizarBotaoTopoReceitas, { passive: true });
+
+  document.querySelectorAll(".rec-fchip").forEach(function (btn) {
+    btn.onclick = function () {
+      filtroReceitaAtivo = btn.getAttribute("data-f") || "todas";
+      document.querySelectorAll(".rec-fchip").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderReceitas();
+    };
+  });
+
+  function abrirModalNovaReceita() {
+    op2 = $("abrir-nova-receita-btn");
+    modo = "nova-receita";
+    abrirSheet("Indicar / Postar Receita");
+    var b = limpar2();
+
+    var inpTitulo = campo(b, "Nome da receita (ex.: Bolo de aveia)", "Título da receita", "");
+    var inpAutor = campo(b, "Seu nome ou foco (ex.: Ana · Academia)", "Autor", contaSocial.ativa ? contaSocial.nome : "");
+
+    var fotoAtual = "";
+    var prevImg = el("img", "thumb big");
+    prevImg.hidden = true;
+    prevImg.alt = "Foto da receita";
+    b.appendChild(prevImg);
+
+    var fotoRow = el("div", "acts");
+    var btnFotoGaleria = bt("", "📷 Escolher / tirar foto", function () {
+      var i = el("input");
+      i.type = "file";
+      i.accept = "image/*";
+      i.onchange = function () {
+        var f = i.files && i.files[0];
+        if (!f) return;
+        var u = URL.createObjectURL(f);
+        miniatura(u, function (d) {
+          URL.revokeObjectURL(u);
+          if (d) {
+            fotoAtual = d;
+            prevImg.src = d;
+            prevImg.hidden = false;
+          }
+        });
+      };
+      i.click();
+    });
+    fotoRow.appendChild(btnFotoGaleria);
+    b.appendChild(fotoRow);
+
+    b.appendChild(el("p", "sec-title", "Marque o estilo da receita:"));
+    var tagsEscolhidas = [];
+    if (perfil.lactose) tagsEscolhidas.push("sem_lactose");
+    if (perfil.gluten) tagsEscolhidas.push("sem_gluten");
+    if (perfil.academia) tagsEscolhidas.push("academia");
+    if (perfil.dieta) tagsEscolhidas.push("dieta");
+
+    var chipsRec = el("div", "chips");
+    [["sem_lactose", "🥛 Sem lactose"], ["sem_gluten", "🌾 Sem glúten"], ["academia", "🏋️ Academia"], ["dieta", "🥗 Dieta"]].forEach(function (par) {
+      var c = el("button", "chip", par[1]);
+      c.type = "button";
+      c.setAttribute("aria-pressed", String(tagsEscolhidas.indexOf(par[0]) > -1));
+      c.onclick = function () {
+        var idx = tagsEscolhidas.indexOf(par[0]);
+        if (idx > -1) tagsEscolhidas.splice(idx, 1);
+        else tagsEscolhidas.push(par[0]);
+        c.setAttribute("aria-pressed", String(tagsEscolhidas.indexOf(par[0]) > -1));
+      };
+      chipsRec.appendChild(c);
+    });
+    b.appendChild(chipsRec);
+
+    b.appendChild(el("p", "sec-title", "Escreva a receita do seu jeito:"));
+    var txtArea = document.createElement("textarea");
+    txtArea.className = "rec-textarea";
+    txtArea.placeholder = "Ex.: 2 ovos, 1 banana, 3 colheres de aveia. Misture tudo e leve na frigideira por 3 minutos...";
+    b.appendChild(txtArea);
+
+    var caixaOrganizada = el("div", "rec-ing-box");
+    caixaOrganizada.hidden = true;
+    b.appendChild(caixaOrganizada);
+
+    var orgCache = null;
+    b.appendChild(bt("", "✨ Organizar textinho (ingredientes e preparo)", function () {
+      var resOrg = organizarTextoReceita(txtArea.value);
+      orgCache = resOrg;
+      caixaOrganizada.hidden = false;
+      caixaOrganizada.innerHTML = "";
+      caixaOrganizada.appendChild(el("strong", null, "Texto organizado automaticamente:"));
+      var ulP = el("ul", "rec-ing-list");
+      resOrg.ingredientes.forEach(function (x) { ulP.appendChild(el("li", null, "Ingrediente: " + x)); });
+      resOrg.preparo.forEach(function (x) { ulP.appendChild(el("li", null, "Passo: " + x)); });
+      caixaOrganizada.appendChild(ulP);
+    }));
+
+    b.appendChild(bt("primary", "Publicar no mural de receitas", function () {
+      var tituloVal = inpTitulo.value.trim() || "Receita da Comunidade";
+      var autorVal = inpAutor.value.trim() || "Membro da Comunidade";
+      var org = orgCache || organizarTextoReceita(txtArea.value);
+      var nova = {
+        id: "user-" + Date.now(),
+        titulo: tituloVal,
+        autor: autorVal,
+        tempo: "Comunidade · Agora",
+        corFundo: "linear-gradient(135deg,#1E6B38,#3B8C54)",
+        foto: fotoAtual,
+        tags: tagsEscolhidas.slice(),
+        resumo: txtArea.value.trim().slice(0, 120) || "Receita compartilhada no mural.",
+        ingredientes: org.ingredientes.length ? org.ingredientes : ["Confira os itens escritos na receita"],
+        preparo: org.preparo
+      };
+      receitasUsuario.unshift(nova);
+      salvarReceitasUsuario();
+      receitaAbertaId = nova.id;
+      fecharSheet2();
+      renderReceitas();
+    }));
+  }
+
+  if ($("abrir-nova-receita-btn")) {
+    $("abrir-nova-receita-btn").onclick = abrirModalNovaReceita;
+  }
+
+  atualizarChipMercado();
+  renderReceitas();
+
   atualizarChipMercado();
   renderRecentes();
   renderLista();
   renderObservacoesPerfil();
   renderCompsSalvas();
   renderItens();
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
